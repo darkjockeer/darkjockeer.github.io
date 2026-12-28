@@ -58,14 +58,33 @@ h1{font-size:clamp(2.7rem,7vw,5.6rem)}
 
 .seccion{padding-block:clamp(5rem,11vw,9rem)}
 .bajada{font-size:1.2rem;color:var(--bruma);max-width:54ch;margin-top:1.2rem}
-.proyecto{margin-top:clamp(3.5rem,7vw,6rem)}
+.vitrina{--plano:min(1104px,100vw - 2*clamp(1.25rem,5vw,3rem),max(640px,(100svh - 21rem)*1.9));display:flex;align-items:flex-start;gap:clamp(1rem,2.4vw,2.2rem);margin-top:clamp(2.4rem,4vw,3.4rem);padding-inline:calc(50% - var(--plano)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.vitrina::-webkit-scrollbar{display:none}
+.proyecto{flex:0 0 var(--plano);scroll-snap-align:center;scroll-margin-top:1.5rem}
+.vitrina.lista .proyecto{opacity:.32;transition:opacity .35s}
+.vitrina.lista .proyecto:not(.activo){cursor:pointer}
+.vitrina.lista .proyecto:not(.activo) .ficha{visibility:hidden}
+.vitrina.lista .activo{opacity:1}
+.indice{display:flex;align-items:center;gap:.9rem;margin-top:2.4rem}
+.indice ul{display:flex;gap:.6rem;flex:1;min-width:0;margin:0;padding:6px;list-style:none;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+.indice ul::-webkit-scrollbar{display:none}
+.indice li{flex:none}
+.indice button{font:inherit;color:var(--bruma);background:none;border:0;cursor:pointer;transition:color .2s,background .2s}
+.indice li button{display:flex;align-items:center;gap:.8rem;padding:.45rem 1.1rem .45rem .45rem;border-radius:12px;line-height:1.2;white-space:nowrap}
+.indice li img{width:78px;height:46px;border-radius:7px;object-fit:cover;object-position:top;opacity:.55;transition:opacity .2s}
+.indice li button:hover,.indice .flecha:hover{color:#fff}
+.indice li button:hover img,.indice [aria-current] img{opacity:1}
+.indice [aria-current]{color:#fff;background:rgb(255 255 255/.1)}
+.flecha{flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgb(255 255 255/.28)}
+.flecha svg{width:1.2rem;height:1.2rem}.flecha:disabled{opacity:.3;cursor:default}
 .pantalla{position:relative;aspect-ratio:1.9;border-radius:16px;overflow:hidden;border:1px solid var(--filo);background:#0F131A}
 .pantalla img,.pantalla iframe{width:100%;height:100%;border:0;display:block;object-fit:cover;object-position:top}
 .pantalla::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgb(8 13 24/.78));pointer-events:none}
 .pantalla.viva{aspect-ratio:auto;height:min(80vh,740px)}
 .pantalla.viva::after{content:none}
+.pantalla.viva>:not(iframe){display:none}
 .pantalla .boton{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:1;white-space:nowrap}
-.ficha{display:grid;grid-template-columns:1fr 1.35fr;gap:.8rem 3.5rem;margin-top:2rem}
+.ficha{display:grid;grid-template-columns:1fr 1.35fr;gap:.8rem 3rem;margin-top:1.6rem}
 .ficha p{color:#D3DBEA;max-width:60ch}
 .ficha .nota{color:var(--bruma);font-size:1rem;margin-top:.7rem}
 
@@ -100,6 +119,8 @@ h1{font-size:clamp(2.7rem,7vw,5.6rem)}
  .telefono img{border-radius:22px;border-width:5px}
  .ficha,.trayectoria,.servicios{grid-template-columns:1fr}
  .pantalla{height:auto;aspect-ratio:4/3}.pantalla .boton{bottom:1.2rem}
+ .vitrina{--plano:calc(100vw - 3.4rem)}
+ .indice{gap:.5rem}.indice .flecha{display:none}.indice ul{justify-content:flex-start;padding-inline:0}
  .servicios li,.servicios li:first-child{padding:1.6rem 0;border:0;border-top:1px solid var(--filo-claro)}
 }
 </style>
@@ -123,37 +144,46 @@ h1{font-size:clamp(2.7rem,7vw,5.6rem)}
 </header>
 
 <main>
-<section class="seccion ancho" id="proyectos">
-  <h2>Proyectos que puedes probar</h2>
-  <p class="bajada">Funcionan en tu navegador, sin instalar nada y con datos de ejemplo.</p>
+<section class="seccion" id="proyectos">
+  <div class="ancho"><h2>Proyectos que puedes probar</h2>
+  <p class="bajada">Funcionan en tu navegador, sin instalar nada y con datos de ejemplo.</p></div>
 
-  <article class="proyecto">
+  <!-- Para sumar un proyecto, copia un <article>, cambia id, data-nombre, imagen y textos. El índice se arma solo. -->
+  <div class="vitrina" role="region" aria-label="Proyectos" tabindex="0">
+
+  <article class="proyecto" id="ventas" data-nombre="Sistema de ventas">
     <div class="pantalla"><img src="img/ventas.webp" style="object-position:left top" alt="" loading="lazy"><a class="boton" href="sistema-ventas/" target="_blank" rel="noopener" data-titulo="Sistema de ventas">Probar el sistema de ventas</a></div>
     <div class="ficha"><h3>Ventas, stock y reportes en un solo lugar</h3><div>
       <p>Registra ventas con código de barras, descuenta el stock y muestra qué se vendió por día, producto y vendedor. También aplica promociones y entrega el comprobante en PDF.</p>
       <p class="nota">Versión de prueba de una app para Windows y Android, con datos inventados. <a href="sistema-ventas/" target="_blank" rel="noopener">Abrir en otra pestaña</a></p></div></div>
   </article>
 
-  <article class="proyecto">
+  <article class="proyecto" id="karting" data-nombre="Kartódromo">
     <div class="pantalla"><img src="img/karting.webp" alt="" loading="lazy"><a class="boton" href="muestra-karting/" target="_blank" rel="noopener" data-titulo="Kartódromo La Horquilla">Probar la pista</a></div>
     <div class="ficha"><h3>Un kartódromo que se maneja desde el navegador</h3><div>
       <p>La pista se recorre en 3D y se puede correr una vuelta contra el reloj. Después eliges día, hora y kart, y la reserva aparece en la agenda del negocio.</p>
       <p class="nota">Sitio de muestra de un kartódromo inventado, con fotos de Unsplash. <a href="muestra-karting/" target="_blank" rel="noopener">Abrir en otra pestaña</a></p></div></div>
   </article>
 
-  <article class="proyecto">
+  <article class="proyecto" id="rutasync" data-nombre="RutaSync">
     <div class="pantalla"><img src="img/rutasync.webp" alt="" loading="lazy"><a class="boton" href="https://darkjockeer.github.io/rutasync/" target="_blank" rel="noopener" data-titulo="RutaSync">Probar RutaSync</a></div>
     <div class="ficha"><h3>Entregas que no dependen de internet</h3><div>
       <p>El repartidor registra cada entrega aunque pierda la señal. Cuando vuelve, la oficina recibe todo en orden y sin duplicados.</p>
       <p class="nota">Proyecto demostrativo en Flutter. <a href="https://darkjockeer.github.io/rutasync/" target="_blank" rel="noopener">Abrir en otra pestaña</a></p></div></div>
   </article>
 
-  <article class="proyecto">
+  <article class="proyecto" id="vivero" data-nombre="Tienda por WhatsApp">
     <div class="pantalla"><img src="img/vivero.webp" alt="" loading="lazy"><a class="boton" href="muestra-vivero/" target="_blank" rel="noopener" data-titulo="Tienda de muestra">Probar la tienda</a></div>
     <div class="ficha"><h3>Una tienda que recibe pedidos por WhatsApp</h3><div>
       <p>El cliente elige sus productos, ve el total y envía el pedido ya escrito. El negocio lo recibe listo para preparar.</p>
       <p class="nota">Sitio de muestra de un vivero ficticio. <a href="muestra-vivero/" target="_blank" rel="noopener">Abrir en otra pestaña</a></p></div></div>
   </article>
+  </div>
+  <div class="indice ancho" hidden>
+    <button class="flecha" type="button" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+    <ul></ul>
+    <button class="flecha" type="button" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 <div class="claro">
@@ -187,14 +217,50 @@ h1{font-size:clamp(2.7rem,7vw,5.6rem)}
 </div></footer>
 
 <script>
+const vitrina=document.querySelector(".vitrina"),proyectos=[...vitrina.children],indice=document.querySelector(".indice"),lista=indice.querySelector("ul"),[antes,despues]=indice.querySelectorAll(".flecha");
+const suave=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+let actual=-1;
+
+const botones=proyectos.map((p,i)=>{
+  const b=document.createElement("button"),m=p.querySelector("img").cloneNode();
+  b.type="button";m.removeAttribute("style");b.append(m,p.dataset.nombre);b.onclick=()=>ir(i);
+  const li=document.createElement("li");li.append(b);lista.append(li);return b;
+});
+const izquierda=i=>proyectos[i].offsetLeft-(vitrina.clientWidth-proyectos[i].offsetWidth)/2;
+function ir(i){vitrina.scrollTo({left:izquierda(i),behavior:suave()})}
+function cerrar(p){const v=p.querySelector(".viva");if(v){v.classList.remove("viva");v.querySelector("iframe").remove()}}
+function marcar(i){
+  if(i===actual)return;
+  actual=i;
+  proyectos.forEach((p,k)=>{p.classList.toggle("activo",k===i);if(k!==i)cerrar(p)});
+  botones.forEach((b,k)=>k===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
+  antes.disabled=i===0;despues.disabled=i===proyectos.length-1;
+  const b=botones[i];lista.scrollTo({left:b.offsetLeft-lista.offsetLeft-(lista.clientWidth-b.offsetWidth)/2,behavior:suave()});
+}
+function revisar(){
+  const x=vitrina.scrollLeft;let i=0;
+  proyectos.forEach((_,k)=>{if(Math.abs(izquierda(k)-x)<Math.abs(izquierda(i)-x))i=k});
+  marcar(i);
+}
+vitrina.addEventListener("scroll",()=>requestAnimationFrame(revisar),{passive:true});
+addEventListener("resize",()=>{vitrina.scrollLeft=izquierda(actual)});
+antes.onclick=()=>ir(actual-1);despues.onclick=()=>ir(actual+1);
+vitrina.addEventListener("keydown",e=>{
+  if(e.target!==vitrina)return;
+  const i=actual+(e.key==="ArrowRight")-(e.key==="ArrowLeft");
+  if(i!==actual&&proyectos[i]){e.preventDefault();ir(i)}
+});
+// Un proyecto que asoma al costado primero pasa al centro.
+vitrina.addEventListener("click",e=>{const i=proyectos.indexOf(e.target.closest(".proyecto"));if(i>=0&&i!==actual){e.preventDefault();e.stopPropagation();ir(i)}},true);
+
 // En computador la app se abre dentro de la página; en celular, a pantalla completa.
 document.querySelectorAll(".pantalla .boton").forEach(b=>b.addEventListener("click",e=>{
   if(matchMedia("(max-width:860px)").matches)return;
   e.preventDefault();
-  const marco=b.closest(".pantalla");
-  marco.classList.add("viva");
-  marco.innerHTML=`<iframe src="${b.href}" title="${b.dataset.titulo}"></iframe>`;
+  const marco=b.closest(".pantalla"),app=document.createElement("iframe");
+  app.src=b.href;app.title=b.dataset.titulo;marco.append(app);marco.classList.add("viva");
 }));
+vitrina.classList.add("lista");indice.hidden=false;revisar();
 </script>
 </body>
 </html>
