@@ -65,6 +65,10 @@ button{cursor:pointer;background:none;border:0}
 .vistas button:not([aria-pressed=true]):hover{background:var(--asfalto2)}
 
 #escenario[data-sin3d] .vistas,#escenario[data-sin3d]+.vuelta{display:none}
+.cargando{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:grid;gap:.7rem;justify-items:center;padding:.9rem 1.5rem 1.05rem;border-radius:8px;background:rgb(21 25 31/.92);color:#fff;font-weight:650;white-space:nowrap;overflow:hidden}
+.cargando i{width:11rem;height:3px;border-radius:2px;background:rgb(255 255 255/.2);overflow:hidden;position:relative}.cargando i::after{content:"";position:absolute;inset:0;width:45%;border-radius:2px;background:var(--placa);animation:avanza 1.1s linear infinite}
+@keyframes avanza{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+#escenario.lista .cargando,#escenario[data-sin3d] .cargando{display:none}
 /* Manejo */
 #hud{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff}
 .tablero{position:absolute;top:1rem;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;border-radius:7px;overflow:hidden;background:rgb(31 36 43/.92);font-variant-numeric:tabular-nums}
@@ -245,6 +249,7 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
       <button type="button" data-tecla="freno">Freno</button></div>
   </div>
   <div id="fin" hidden><div role="status"><p>Vuelta terminada</p><h2 id="fin-tiempo"></h2><p id="fin-texto"></p><p id="fin-mejor"></p><div class="acciones"><button class="placa" id="otra" type="button">Otra vuelta</button><a class="placa hueca" id="fin-reservar" href="#reservar">Reservar mi kart</a></div></div></div>
+  <p class="cargando" role="status">Preparando la pista<i></i></p>
   <div class="vistas" role="group" aria-label="Vista de la pista"><button type="button" data-vista="portada" aria-pressed="true">Desde arriba</button><button type="button" data-vista="abordo" aria-pressed="false">A bordo</button><button type="button" data-vista="manejar" aria-pressed="false">Manejar</button></div>
 </div>
 
@@ -327,6 +332,6 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
   <div class="hoja" id="h2" role="tabpanel" aria-labelledby="p2" hidden><h2 id="agenda-titulo"></h2><p class="resumen" id="agenda-resumen"></p><div class="agenda"><table><thead><tr><th>Hora</th><th>Nombre</th><th>Actividad</th><th>Karts</th><th>Total</th></tr></thead><tbody id="agenda"></tbody></table></div></div>
 </div></dialog>
 <script src="sitio.js?v=8c4914d6" defer></script>
-<script src="pista.js?v=48782e31" type="module"></script>
+<script src="pista.js?v=9d6091ea" type="module"></script>
 </body>
 </html>
