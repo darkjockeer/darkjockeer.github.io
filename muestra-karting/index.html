@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kartódromo La Horquilla, sitio de muestra</title>
 <meta name="description" content="Sitio de muestra de un kartódromo inventado: recorre la pista en 3D, maneja una vuelta y reserva tu kart.">
-<meta name="theme-color" content="#1F242B">
+<meta name="theme-color" content="#15191F">
 <meta property="og:title" content="Kartódromo La Horquilla, sitio de muestra">
 <meta property="og:description" content="Recorre la pista en 3D, maneja una vuelta y reserva tu kart.">
 <meta property="og:image" content="https://darkjockeer.github.io/muestra-karting/vista-previa.jpg">
@@ -15,7 +15,7 @@
 <style>
 @font-face{font-family:Archivo;src:url(fuentes/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
 @font-face{font-family:Archivo;src:url(fuentes/archivo-latin-wdth-italic.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
-:root{--tinta:#1f242b;--asfalto:#2b3139;--asfalto2:#3a414b;--placa:#ffc20e;--rojo:#c9251b;--niebla:#eceef0;--blanco:#fff;--linea:rgb(255 255 255/.2);--lado:clamp(1.15rem,4.2vw,4rem)}
+:root{--tinta:#15191f;--asfalto:#1c2128;--asfalto2:#2c333d;--placa:#ffb800;--rojo:#b3231b;--niebla:#eceef0;--blanco:#fff;--linea:rgb(255 255 255/.2);--lado:clamp(1.15rem,4.2vw,4rem)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
 body{font:400 1.06rem/1.55 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--blanco);overflow-x:hidden}
@@ -28,34 +28,34 @@ button{cursor:pointer;background:none;border:0}
 [hidden]{display:none!important}
 .aviso{background:var(--tinta);color:#fff;font-size:.9rem;padding:.5rem var(--lado);text-align:center}
 .placa{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.55rem 1.35rem;border-radius:5px;background:var(--placa);color:var(--tinta);font-weight:750;text-decoration:none;white-space:nowrap;transition:background .15s}
-.placa:hover{background:#ffd34d}.placa:active{transform:translateY(1px)}
+.placa:hover{background:#ffcb45}.placa:active{transform:translateY(1px)}
 .placa.clara{background:#fff}.placa.clara:hover{background:#f0f1f2}
 .placa.hueca{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.placa.hueca:hover{background:rgb(255 255 255/.1)}
 .placa[disabled]{background:#59606a;color:#c3c8ce;cursor:not-allowed}
 
 /* Portada */
-#escenario{position:relative;height:clamp(520px,calc(100svh - 14.7rem),900px);background:#ead9b4 url(portada.webp) center/cover;overflow:hidden;isolation:isolate}
+.portada{position:relative;height:clamp(560px,calc(100svh - 2.3rem),1000px);background:#05070d;color:#fff;overflow:hidden;isolation:isolate}
+.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 62%}
+.portada::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgb(5 7 13/.82),rgb(5 7 13/.5) 38%,transparent 60%),linear-gradient(transparent 82%,rgb(21 25 31/.9))}
+.barra{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.3rem var(--lado);z-index:3}
+.marca{display:flex;align-items:center;gap:.65rem;font-weight:900;font-style:italic;font-stretch:122%;font-size:1.12rem;letter-spacing:-.02em;text-decoration:none;line-height:1}
+.marca svg{width:42px;height:42px;flex:none}
+.barra nav{display:flex;align-items:center;gap:1.8rem;font-weight:600}.barra nav a:not(.placa){text-decoration:none;padding:.5rem 0}.barra nav a:not(.placa):hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.portada .titular{position:absolute;inset:clamp(6.6rem,17svh,11rem) var(--lado) auto;z-index:2;text-align:center}
+.titular h1{font-size:clamp(2.9rem,6.5vw,7.2rem);line-height:.92;letter-spacing:-.04em}
+.titular p{margin:1.1rem auto 1.5rem;max-width:34rem;font-size:1.18rem;line-height:1.45;color:#e3e7ee}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem}.titular .acciones{justify-content:center}
+.intro{background:var(--tinta);color:#fff;padding:clamp(3.4rem,8vw,6.5rem) var(--lado) clamp(1.8rem,3.4vw,2.8rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:1rem 3rem;align-items:end}
+.intro p{font-size:1.14rem;color:#c6ccd5;max-width:30rem}
+#escenario{position:relative;height:clamp(480px,calc(100svh - 12.4rem),900px);background:#171b24 url(portada.webp) center/cover;overflow:hidden;isolation:isolate}
 #lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s;outline:0}
 #escenario.lista #lienzo{opacity:1}
-.barra{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--lado);z-index:3}
-#escenario:not([data-modo=portada]) .barra{background:rgb(255 255 255/.93);padding-block:.55rem}
-#escenario[data-modo=manejar] .barra{background:none!important}
-.marca{display:flex;align-items:center;gap:.65rem;font-weight:900;font-style:italic;font-stretch:122%;font-size:1.18rem;letter-spacing:-.02em;text-decoration:none;line-height:1}
-.marca svg{width:44px;height:44px;flex:none}
-.barra nav{display:flex;align-items:center;gap:1.6rem;font-weight:600}.barra nav a:not(.placa){text-decoration:none;padding:.5rem 0}.barra nav a:not(.placa):hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
-.titular{position:absolute;left:var(--lado);bottom:clamp(1.4rem,4vh,2.8rem);max-width:36rem;z-index:2}
-.titular h1{font-size:clamp(2.7rem,5vw,4.9rem);white-space:nowrap;line-height:.88;letter-spacing:-.04em}
-.titular p{margin:1rem 0 1.3rem;max-width:25rem;font-weight:500;font-size:1.12rem;line-height:1.45}
-.acciones{display:flex;flex-wrap:wrap;gap:.7rem}
-.titular .hueca{background:rgb(255 255 255/.55)}.titular .hueca:hover{background:rgb(255 255 255/.85)}
 .vistas{position:absolute;right:var(--lado);bottom:clamp(1.4rem,4vh,2.8rem);z-index:3;display:flex;padding:4px;border-radius:7px;background:rgb(31 36 43/.9);color:#fff}
 .vistas button{padding:.55rem 1rem;border-radius:4px;font-weight:650;font-size:.98rem;min-height:2.75rem}
 .vistas button[aria-pressed=true]{background:#fff;color:var(--tinta)}
 .vistas button:not([aria-pressed=true]):hover{background:var(--asfalto2)}
-#escenario:not([data-modo=portada]) .titular{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-#escenario[data-modo=manejar] .barra nav{visibility:hidden}
 
-#escenario[data-sin3d] .vistas,#escenario[data-sin3d] .titular .hueca,#escenario[data-sin3d]+.vuelta{display:none}
+#escenario[data-sin3d] .vistas,#escenario[data-sin3d]+.vuelta{display:none}
 /* Manejo */
 #hud{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff}
 .tablero{position:absolute;top:1rem;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;border-radius:7px;overflow:hidden;background:rgb(31 36 43/.92);font-variant-numeric:tabular-nums}
@@ -64,7 +64,7 @@ button{cursor:pointer;background:none;border:0}
 .tablero strong+span{font-weight:600;font-size:.95rem;margin-left:.3rem}
 #semaforo{position:absolute;top:27%;left:50%;transform:translateX(-50%);display:flex;gap:.8rem;padding:.9rem 1.1rem;border-radius:10px;background:var(--tinta);transition:opacity .35s,transform .35s}
 #semaforo i{width:3.1rem;height:3.1rem;border-radius:50%;background:#3b1a18}#semaforo i.on{background:#ff3527;box-shadow:0 0 0 5px rgb(255 53 39/.25)}
-#hud:not([data-fase=semaforo]) #semaforo{opacity:0;transform:translate(-50%,-1rem)}
+#hud:not([data-fase=semaforo]) #semaforo{visibility:hidden;opacity:0;transform:translate(-50%,-1rem)}
 .consejo{display:none;position:absolute;top:calc(27% + 6rem);left:50%;transform:translateX(-50%);background:rgb(31 36 43/.9);border-radius:5px;padding:.4rem .9rem;white-space:nowrap;transition:opacity .35s}
 #escenario[data-tactil="1"] .consejo{display:block}#hud:not([data-fase=semaforo]) .consejo{opacity:0}
 .pasto{position:absolute;top:6.6rem;left:50%;transform:translateX(-50%);background:var(--rojo);border-radius:5px;padding:.35rem .9rem;font-weight:650;opacity:0;transition:opacity .15s;white-space:nowrap}
@@ -120,9 +120,9 @@ legend{font-weight:750;font-size:1.16rem;padding:0;margin-bottom:.8rem}
 .horas .opcion{border-radius:6px;background:var(--asfalto2);padding:.5rem .2rem;text-align:center;cursor:pointer;line-height:1.25;font-variant-numeric:tabular-nums}
 .horas b{display:block;font-weight:750;font-size:1.1rem}.horas span{color:#ccd2d9;font-size:.86rem}
 fieldset .opcion:hover:not(:has(:disabled)){background:#4a525d}fieldset .opcion:has(:checked):not(:has(:disabled)){background:#fff;color:var(--tinta)}fieldset .opcion:has(:checked):not(:has(:disabled)) span{color:#4a525d}
-.parrilla{background:#21262d;border-radius:8px;padding:1.2rem 1.2rem 1.4rem}
+.parrilla{background:#14181d;border-radius:8px;padding:1.2rem 1.2rem 1.4rem}
 .parrilla>p{color:#ccd2d9;font-size:.98rem;margin:.1rem 0 1rem}
-.meta{height:18px;background:conic-gradient(#fff 25%,#21262d 0 50%,#fff 0 75%,#21262d 0) 0 0/18px 18px}
+.meta{height:18px;background:conic-gradient(#fff 25%,#14181d 0 50%,#fff 0 75%,#14181d 0) 0 0/18px 18px}
 .cajones{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.2rem;padding:.9rem .4rem 0;max-width:21rem;margin:auto}
 .cajones button{position:relative;height:4rem;border:3px solid #fff;border-bottom:0;display:flex;align-items:center;justify-content:center;gap:.6rem;border-radius:2px 2px 0 0;color:#fff;transition:background .12s}
 .cajones button:nth-child(even){top:2.1rem}.cajones button:hover:not(:disabled){background:rgb(255 255 255/.1)}
@@ -137,8 +137,11 @@ fieldset .opcion:hover:not(:has(:disabled)){background:#4a525d}fieldset .opcion:
 .cuenta .placa{width:100%}#falta{color:#ffd9a0;min-height:1.5em;font-size:.98rem}
 
 /* Precios */
+.banda{height:clamp(240px,40vw,600px);overflow:hidden}.banda img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.tarifas img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:6px;display:block}
 .tarifas{list-style:none;padding:0;margin-top:2.4rem;border-top:3px solid var(--tinta)}
-.tarifas li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) 13rem 8.6rem;gap:.4rem 2rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid #cfd3d8}
+.tarifas li:first-child img{object-position:38% 80%}.tarifas li:nth-child(2) img{object-position:42% 20%}
+.tarifas li{display:grid;grid-template-columns:9.5rem minmax(0,14rem) minmax(0,1fr) 13rem 8.6rem;gap:.4rem 2rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid #cfd3d8}
 .tarifas p{color:#4a525d}.tarifas strong{font-size:1.9rem;font-weight:900;font-stretch:115%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .tarifas small{display:block;font-size:.92rem;color:#4a525d;font-weight:500;letter-spacing:0;font-stretch:100%;margin-top:.25rem}
 .datos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:clamp(3rem,6vw,4.5rem)}
@@ -148,7 +151,7 @@ fieldset .opcion:hover:not(:has(:disabled)){background:#4a525d}fieldset .opcion:
 .antes{padding:0;list-style:none;margin-top:1.1rem;display:grid;gap:1rem}.antes strong{display:block;font-weight:750}
 
 /* Torneo */
-.torneo{background:var(--rojo);color:#fff}
+.torneo{position:relative;isolation:isolate;background:#0d1015;color:#fff}.torneo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.torneo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(13 16 21/.95) 18%,rgb(13 16 21/.72) 58%,rgb(13 16 21/.5))}.fecha{color:var(--placa)}
 .torneo>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2.4rem,6vw,6rem);align-items:start}
 .fecha{font-style:italic;font-weight:900;font-stretch:122%;letter-spacing:-.045em;line-height:.84;font-size:clamp(4.6rem,14vw,11.5rem);margin:1.4rem 0 .2rem -.04em}
 .fecha small{display:block;font-size:.3em;letter-spacing:-.02em;margin:.2em 0 .35em .12em}.fecha small+small,.fecha small:last-child{margin:.4em 0 0 .12em}
@@ -158,7 +161,7 @@ fieldset .opcion:hover:not(:has(:disabled)){background:#4a525d}fieldset .opcion:
 .tabla td:last-child,.tabla th:last-child{text-align:right;font-weight:750}.tabla td b{display:inline-grid;place-items:center;width:2rem;height:1.85rem;border-radius:4px;background:var(--placa);font-weight:850}
 
 /* Llegar */
-.llegar{background:var(--niebla)}
+.llegar{background:var(--tinta);color:#fff}.llegar li{color:#c6ccd5}.llegar strong{color:#fff}
 .llegar>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .llegar address{font-style:normal;font-weight:650;font-size:1.2rem;margin:1.4rem 0 1rem;line-height:1.4}.llegar ul{padding:0;list-style:none;display:grid;gap:.8rem;margin-top:1.7rem}
 .mapa{width:100%;height:auto;border-radius:8px;display:block}
@@ -185,16 +188,15 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
 @media(max-width:900px){
  .barra nav a:not(.placa){display:none}
  .reserva form,.torneo>div,.llegar>div,.datos{grid-template-columns:minmax(0,1fr)}
- .tarifas li{grid-template-columns:1fr auto;gap:.3rem 1rem}.tarifas p{grid-column:1;grid-row:2}.tarifas strong{grid-row:1;grid-column:2;text-align:right}.tarifas .placa{grid-column:2;grid-row:2;justify-self:end}
+ .tarifas li{grid-template-columns:6.4rem 1fr;gap:.35rem 1rem;align-items:start}.tarifas img{grid-row:span 4;aspect-ratio:.78}.tarifas .placa{justify-self:start;margin-top:.35rem}
 }
 @media(max-width:760px){
  #escenario{height:clamp(540px,calc(100svh - 14rem),820px)}
  .barra{padding-block:.8rem}.marca svg{width:38px;height:38px}.marca{font-size:1.02rem}
- .titular{right:var(--lado);bottom:5.6rem}.titular p{margin:.7rem 0 1rem;font-size:1.04rem}
+ .portada .titular{inset-block-start:6.4rem}.titular p{margin:.8rem auto 1.2rem;font-size:1.06rem}.intro{grid-template-columns:1fr}.portada img{object-position:50% 100%}
  .vistas{left:var(--lado);right:var(--lado);bottom:1rem}.vistas button{flex:1;padding:.5rem .3rem;font-size:.95rem}
  #escenario[data-modo=manejar] .placa{display:none}#escenario[data-modo=manejar] #fin .placa{display:inline-flex}
- #escenario[data-modo=manejar] .barra{display:none}
- .tablero div{min-width:6.6rem;padding:.45rem .8rem}.tablero strong{font-size:1.4rem}
+  .tablero div{min-width:6.6rem;padding:.45rem .8rem}.tablero strong{font-size:1.4rem}
  .vuelta header{min-height:4.9rem;align-content:start}
  .tipos{grid-template-columns:1fr}.hoja{padding-inline:1.1rem}.pestanas{padding-inline:.9rem}
 }
@@ -204,17 +206,22 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
 <body>
 <p class="aviso">Sitio de muestra. El kartódromo, los precios y las reservas son inventados. <a href="../#proyectos" target="_top">Volver a la página de Daniel</a></p>
 
-<div id="escenario" data-modo="portada">
-  <canvas id="lienzo" tabindex="-1" aria-label="Pista de karting en 3D con karts dando la vuelta"></canvas>
+<section class="portada">
+  <picture><source media="(max-width:760px)" srcset="img/portada-movil.webp"><img src="img/portada.webp" width="2400" height="1238" alt="Dos karts girando de noche entre neumáticos amarillos y negros" fetchpriority="high"></picture>
   <header class="barra">
-    <a class="marca" href="#escenario"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#ffc20e"/><path d="M8 13h17a9 9 0 0 1 0 18H8" fill="none" stroke="#1f242b" stroke-width="7"/><path d="M8 13h17a9 9 0 0 1 0 18H8" fill="none" stroke="#ffc20e" stroke-width="1.2" stroke-dasharray="3 3"/></svg><span>Kartódromo<br>La Horquilla</span></a>
+    <a class="marca" href="#escenario"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#ffb800"/><path d="M8 13h17a9 9 0 0 1 0 18H8" fill="none" stroke="#1f242b" stroke-width="7"/><path d="M8 13h17a9 9 0 0 1 0 18H8" fill="none" stroke="#ffb800" stroke-width="1.2" stroke-dasharray="3 3"/></svg><span>Kartódromo<br>La Horquilla</span></a>
     <nav aria-label="Principal"><a href="#precios">Precios</a><a href="#torneo">Torneo</a><a href="#llegar">Cómo llegar</a><a class="placa" href="#reservar">Reservar</a></nav>
   </header>
   <div class="titular">
-    <h1>Corre en<br>La Horquilla</h1>
-    <p>793 metros, ocho curvas y karts para grandes y niños desde 8 años. Prueba la pista aquí y después ven a correrla.</p>
-    <div class="acciones"><a class="placa" href="#reservar">Reservar mi kart</a><button class="placa hueca" data-vista="manejar" type="button">Manejar una vuelta</button></div>
+    <h1>Corre en La Horquilla</h1>
+    <p>793 metros iluminados, ocho curvas y karts para grandes y niños desde 8 años.</p>
+    <div class="acciones"><a class="placa" href="#reservar">Reservar mi kart</a><button class="placa hueca" id="ir-manejar" type="button">Manejar la pista</button></div>
   </div>
+</section>
+
+<section class="intro"><h2>Conoce la pista antes de venir</h2><p>Mírala desde arriba, súbete a un kart o maneja tú una vuelta contra el reloj.</p></section>
+<div id="escenario" data-modo="portada">
+  <canvas id="lienzo" tabindex="-1" aria-label="Pista de karting en 3D con karts dando la vuelta"></canvas>
   <div id="hud" hidden>
     <div class="tablero"><div><small>Tu vuelta</small><strong id="t-vuelta">0:00,00</strong></div><div><small>Velocidad</small><strong id="t-vel">0</strong><span>km/h</span></div></div>
     <div id="semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -259,6 +266,8 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
   </form>
 </section>
 
+<figure class="banda"><img src="img/velocidad.webp" width="1520" height="785" alt="Kart a toda velocidad en la recta" loading="lazy"></figure>
+
 <section class="bloque" id="precios">
   <h2>Precios por persona</h2>
   <p class="bajada">Incluyen casco, balaclava y clase de seguridad. De martes a jueves tienes 20 % de descuento, salvo en el torneo.</p>
@@ -273,7 +282,7 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
   </div>
 </section>
 
-<section class="bloque torneo" id="torneo"><div>
+<section class="bloque torneo" id="torneo"><img src="img/torneo.webp" width="1520" height="785" alt="" loading="lazy"><div>
   <div><h2>Copa La Horquilla, cuarta fecha</h2>
     <p class="fecha" id="fecha-torneo"></p>
     <ol class="programa"><li><b>15:30</b>Acreditación y clase de pilotos</li><li><b>16:15</b>Clasificación, una vuelta rápida</li><li><b>17:15</b>Semifinales de 10 vueltas</li><li><b>18:30</b>Final de 18 vueltas y podio</li></ol>
@@ -286,17 +295,17 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
     <button class="placa" id="copiar" type="button">Copiar dirección</button>
     <ul><li><strong>En auto:</strong> 45 minutos desde Santiago. Estacionamiento gratis para 90 autos.</li><li><strong>En bus:</strong> bájate en el cruce Los Álamos. Desde ahí pasa un furgón nuestro cada 30 minutos, sábados y domingos.</li></ul></div>
   <svg class="mapa" viewBox="0 0 760 520" role="img" aria-label="Mapa de acceso: desde la Ruta 5 Sur, salida Los Álamos, cuatro kilómetros por el Camino El Estanque">
-    <rect width="760" height="520" fill="#dde3d3"/><path d="M0 0h250L190 520H0z" fill="#d3dbc6"/><path d="M430 0h330v150L520 190z" fill="#d6ddca"/><path d="M400 520 520 330l240 60v130z" fill="#cfd8c0"/>
-    <path d="M0 412c130-30 190 34 320 8s240-88 440-40" fill="none" stroke="#9cc3d6" stroke-width="13"/>
-    <path d="M268-10 210 530" stroke="#fff" stroke-width="26"/><path d="M268-10 210 530" stroke="#f0a92b" stroke-width="18"/><path d="M268-10 210 530" stroke="#fff" stroke-width="2" stroke-dasharray="12 10"/>
-    <path d="M0 250 238 262M560 520 520 300 640-10" fill="none" stroke="#fff" stroke-width="10"/>
-    <path id="ruta" d="M263 60 247 210q-4 40 36 42l140 6q50 4 97 42l52 26" fill="none" stroke="#c9251b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect width="760" height="520" fill="#1e242c"/><path d="M0 0h250L190 520H0z" fill="#222932"/><path d="M430 0h330v150L520 190z" fill="#212831"/><path d="M400 520 520 330l240 60v130z" fill="#232b34"/>
+    <path d="M0 412c130-30 190 34 320 8s240-88 440-40" fill="none" stroke="#2b4557" stroke-width="13"/>
+    <path d="M268-10 210 530" stroke="#11151a" stroke-width="26"/><path d="M268-10 210 530" stroke="#5c6673" stroke-width="18"/><path d="M268-10 210 530" stroke="#fff" stroke-width="2" stroke-dasharray="12 10"/>
+    <path d="M0 250 238 262M560 520 520 300 640-10" fill="none" stroke="#38414c" stroke-width="10"/>
+    <path id="ruta" d="M263 60 247 210q-4 40 36 42l140 6q50 4 97 42l52 26" fill="none" stroke="#ffb800" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M247 236q0 22 36 22l140 6" fill="none"/>
-    <circle cx="263" cy="60" r="11" fill="#fff" stroke="#c9251b" stroke-width="6"/>
-    <g transform="translate(618 344)"><ellipse rx="92" ry="60" fill="#b9c792"/><path id="mini" fill="none" stroke="#2b3139" stroke-width="7" stroke-linejoin="round"/></g>
-    <g font-size="19" fill="#1f242b" font-weight="650"><text x="290" y="66">Desde Santiago</text><text transform="translate(188 500) rotate(-84)" font-size="17">Ruta 5 Sur</text><text x="288" y="232">Salida Los Álamos</text><text transform="translate(330 288) rotate(3)" font-size="17">Camino El Estanque</text><text x="30" y="396" font-size="17" fill="#40687a">Estero Los Álamos</text></g>
-    <g transform="translate(618 262)"><rect x="-96" y="-23" width="192" height="42" rx="5" fill="#ffc20e"/><path d="m-9 18 9 12 9-12z" fill="#ffc20e"/><text text-anchor="middle" y="6" font-size="21" font-weight="850" font-style="italic" fill="#1f242b">La Horquilla</text></g>
-    <g transform="translate(712 52)" fill="#1f242b"><path d="m0-22 9 24-9-6-9 6z"/><text y="24" text-anchor="middle" font-size="17" font-weight="700">N</text></g>
+    <circle cx="263" cy="60" r="11" fill="#15191f" stroke="#ffb800" stroke-width="6"/>
+    <g transform="translate(618 344)"><ellipse rx="92" ry="60" fill="#2c3a33"/><path id="mini" fill="none" stroke="#dfe3e8" stroke-width="4" stroke-linejoin="round"/></g>
+    <g font-size="19" fill="#e4e8ed" font-weight="650"><text x="290" y="66">Desde Santiago</text><text transform="translate(188 500) rotate(-84)" font-size="17">Ruta 5 Sur</text><text x="288" y="232">Salida Los Álamos</text><text transform="translate(330 288) rotate(3)" font-size="17">Camino El Estanque</text><text x="30" y="396" font-size="17" fill="#7fa3b8">Estero Los Álamos</text></g>
+    <g transform="translate(618 262)"><rect x="-96" y="-23" width="192" height="42" rx="5" fill="#ffb800"/><path d="m-9 18 9 12 9-12z" fill="#ffb800"/><text text-anchor="middle" y="6" font-size="21" font-weight="850" font-style="italic" fill="#15191f">La Horquilla</text></g>
+    <g transform="translate(712 52)" fill="#e4e8ed"><path d="m0-22 9 24-9-6-9 6z"/><text y="24" text-anchor="middle" font-size="17" font-weight="700">N</text></g>
   </svg></div></section>
 
 <footer><div><div><h2>¿Tienes un negocio que recibe reservas?</h2><p>Este sitio es una muestra. El tuyo puede llevar tu local, tus precios y tu propio sistema de agenda.</p></div><a class="placa" href="../#contacto" target="_top">Conversar con Daniel</a></div></footer>

@@ -1,0 +1,9 @@
+Fotografías: Unsplash (unsplash.com/license), uso comercial permitido.
+  portada: photo-1657809540037-132bbadd24ed
+  torneo: photo-1588683250983-59c41b61bcf4
+  velocidad: photo-1585099750881-24be4ba1a998
+  piloto: photo-1555349129-d6c70d43cfa9
+  duelo: photo-1560990817-4dea4e44b52e
+  cordillera (editada): photo-1605446486353-ec4bf48d4ca2
+Texturas de asfalto y pasto (editadas): Poly Haven, CC0 (polyhaven.com/license).
+Árboles: generados con EZ-Tree, licencia MIT.
