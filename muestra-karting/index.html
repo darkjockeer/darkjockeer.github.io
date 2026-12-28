@@ -200,6 +200,8 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
  .vuelta header{min-height:4.9rem;align-content:start}
  .tipos{grid-template-columns:1fr}.hoja{padding-inline:1.1rem}.pestanas{padding-inline:.9rem}
 }
+@media(max-width:760px){.titular h1{font-size:clamp(2.1rem,11.6vw,2.9rem)}}
+@media(max-width:380px){.barra{padding-inline:.9rem;gap:.6rem}.marca{font-size:.92rem;gap:.5rem}.marca svg{width:34px;height:34px}.barra .placa{padding-inline:.95rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -315,7 +317,7 @@ dialog::backdrop{background:rgb(20 23 28/.72)}
   <div class="hoja" id="h1" role="tabpanel" aria-labelledby="p1"><h2 id="pase-titulo"></h2><dl id="pase-datos"></dl><button class="placa" id="calendario" type="button">Guardar en mi calendario</button></div>
   <div class="hoja" id="h2" role="tabpanel" aria-labelledby="p2" hidden><h2 id="agenda-titulo"></h2><p class="resumen" id="agenda-resumen"></p><div class="agenda"><table><thead><tr><th>Hora</th><th>Nombre</th><th>Actividad</th><th>Karts</th><th>Total</th></tr></thead><tbody id="agenda"></tbody></table></div></div>
 </div></dialog>
-<script src="sitio.js" defer></script>
-<script src="pista.js" type="module"></script>
+<script src="sitio.js?v=8c4914d6" defer></script>
+<script src="pista.js?v=48782e31" type="module"></script>
 </body>
 </html>
