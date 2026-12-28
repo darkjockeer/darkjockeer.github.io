@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>
+// Si ya se publicó algo más nuevo que lo guardado por el navegador, la página se recarga sola una vez.
+fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var n=r.headers.get("last-modified");if(r.ok&&n&&new Date(n)-new Date(document.lastModified)>1500&&performance.now()<6000&&sessionStorage.version!==location.pathname+n){sessionStorage.version=location.pathname+n;location.reload()}}).catch(function(){});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kartódromo La Horquilla, sitio de muestra</title>
 <meta name="description" content="Sitio de muestra de un kartódromo inventado: recorre la pista en 3D, maneja una vuelta y reserva tu kart.">

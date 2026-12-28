@@ -2,6 +2,10 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
+<script>
+// Si ya se publicó algo más nuevo que lo guardado por el navegador, la página se recarga sola una vez.
+fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var n=r.headers.get("last-modified");if(r.ok&&n&&new Date(n)-new Date(document.lastModified)>1500&&performance.now()<6000&&sessionStorage.version!==location.pathname+n){sessionStorage.version=location.pathname+n;location.reload()}}).catch(function(){});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Godoy, desarrollo de apps y sistemas web</title>
 <meta name="description" content="Desarrollo de aplicaciones móviles, sistemas de venta y páginas web para empresas. Prueba mis proyectos en el navegador.">
