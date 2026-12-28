@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kartódromo La Horquilla, sitio de muestra</title>
+<meta name="description" content="Sitio de muestra de un kartódromo inventado: recorre la pista en 3D, maneja una vuelta y reserva tu kart.">
+<meta name="theme-color" content="#1F242B">
+<meta property="og:title" content="Kartódromo La Horquilla, sitio de muestra">
+<meta property="og:description" content="Recorre la pista en 3D, maneja una vuelta y reserva tu kart.">
+<meta property="og:image" content="https://darkjockeer.github.io/muestra-karting/vista-previa.jpg">
+<meta property="og:locale" content="es_CL">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/archivo-latin-wdth-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fuentes/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:Archivo;src:url(fuentes/archivo-latin-wdth-italic.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+:root{--tinta:#1f242b;--asfalto:#2b3139;--asfalto2:#3a414b;--placa:#ffc20e;--rojo:#c9251b;--niebla:#eceef0;--blanco:#fff;--linea:rgb(255 255 255/.2);--lado:clamp(1.15rem,4.2vw,4rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{font:400 1.06rem/1.55 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--blanco);overflow-x:hidden}
+h1,h2,h3{font-style:italic;font-weight:900;font-stretch:122%;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,5.4vw,4rem)}
+h3{font-size:1.32rem;letter-spacing:-.01em;line-height:1.1}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--placa);outline-offset:3px}
+[hidden]{display:none!important}
+.aviso{background:var(--tinta);color:#fff;font-size:.9rem;padding:.5rem var(--lado);text-align:center}
+.placa{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.55rem 1.35rem;border-radius:5px;background:var(--placa);color:var(--tinta);font-weight:750;text-decoration:none;white-space:nowrap;transition:background .15s}
+.placa:hover{background:#ffd34d}.placa:active{transform:translateY(1px)}
+.placa.clara{background:#fff}.placa.clara:hover{background:#f0f1f2}
+.placa.hueca{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.placa.hueca:hover{background:rgb(255 255 255/.1)}
+.placa[disabled]{background:#59606a;color:#c3c8ce;cursor:not-allowed}
+
+/* Portada */
+#escenario{position:relative;height:clamp(520px,calc(100svh - 14.7rem),900px);background:#ead9b4 url(portada.webp) center/cover;overflow:hidden;isolation:isolate}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s;outline:0}
+#escenario.lista #lienzo{opacity:1}
+.barra{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--lado);z-index:3}
+#escenario:not([data-modo=portada]) .barra{background:rgb(255 255 255/.93);padding-block:.55rem}
+#escenario[data-modo=manejar] .barra{background:none!important}
+.marca{display:flex;align-items:center;gap:.65rem;font-weight:900;font-style:italic;font-stretch:122%;font-size:1.18rem;letter-spacing:-.02em;text-decoration:none;line-height:1}
+.marca svg{width:44px;height:44px;flex:none}
+.barra nav{display:flex;align-items:center;gap:1.6rem;font-weight:600}.barra nav a:not(.placa){text-decoration:none;padding:.5rem 0}.barra nav a:not(.placa):hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.titular{position:absolute;left:var(--lado);bottom:clamp(1.4rem,4vh,2.8rem);max-width:36rem;z-index:2}
+.titular h1{font-size:clamp(2.7rem,5vw,4.9rem);white-space:nowrap;line-height:.88;letter-spacing:-.04em}
+.titular p{margin:1rem 0 1.3rem;max-width:25rem;font-weight:500;font-size:1.12rem;line-height:1.45}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem}
+.titular .hueca{background:rgb(255 255 255/.55)}.titular .hueca:hover{background:rgb(255 255 255/.85)}
+.vistas{position:absolute;right:var(--lado);bottom:clamp(1.4rem,4vh,2.8rem);z-index:3;display:flex;padding:4px;border-radius:7px;background:rgb(31 36 43/.9);color:#fff}
+.vistas button{padding:.55rem 1rem;border-radius:4px;font-weight:650;font-size:.98rem;min-height:2.75rem}
+.vistas button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+.vistas button:not([aria-pressed=true]):hover{background:var(--asfalto2)}
+#escenario:not([data-modo=portada]) .titular{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#escenario[data-modo=manejar] .barra nav{visibility:hidden}
+
+#escenario[data-sin3d] .vistas,#escenario[data-sin3d] .titular .hueca,#escenario[data-sin3d]+.vuelta{display:none}
+/* Manejo */
+#hud{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff}
+.tablero{position:absolute;top:1rem;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;border-radius:7px;overflow:hidden;background:rgb(31 36 43/.92);font-variant-numeric:tabular-nums}
+.tablero div{padding:.55rem 1.1rem;min-width:7.4rem}.tablero div+div{background:var(--placa);color:var(--tinta);min-width:7rem}
+.tablero small{display:block;font-size:.84rem;opacity:.85}.tablero strong{font-weight:850;font-size:1.65rem;line-height:1.05;font-stretch:108%}
+.tablero strong+span{font-weight:600;font-size:.95rem;margin-left:.3rem}
+#semaforo{position:absolute;top:27%;left:50%;transform:translateX(-50%);display:flex;gap:.8rem;padding:.9rem 1.1rem;border-radius:10px;background:var(--tinta);transition:opacity .35s,transform .35s}
+#semaforo i{width:3.1rem;height:3.1rem;border-radius:50%;background:#3b1a18}#semaforo i.on{background:#ff3527;box-shadow:0 0 0 5px rgb(255 53 39/.25)}
+#hud:not([data-fase=semaforo]) #semaforo{opacity:0;transform:translate(-50%,-1rem)}
+.consejo{display:none;position:absolute;top:calc(27% + 6rem);left:50%;transform:translateX(-50%);background:rgb(31 36 43/.9);border-radius:5px;padding:.4rem .9rem;white-space:nowrap;transition:opacity .35s}
+#escenario[data-tactil="1"] .consejo{display:block}#hud:not([data-fase=semaforo]) .consejo{opacity:0}
+.pasto{position:absolute;top:6.6rem;left:50%;transform:translateX(-50%);background:var(--rojo);border-radius:5px;padding:.35rem .9rem;font-weight:650;opacity:0;transition:opacity .15s;white-space:nowrap}
+#hud.fuera .pasto{opacity:1}
+.ayuda{position:absolute;left:var(--lado);bottom:clamp(1.4rem,4vh,2.8rem);background:rgb(31 36 43/.9);border-radius:7px;padding:.75rem 1rem;font-size:.98rem;line-height:1.7}
+.ayuda kbd{display:inline-block;min-width:1.75rem;padding:0 .4rem;margin-right:.2rem;border-radius:4px;background:#fff;color:var(--tinta);font:700 .9rem/1.6rem Archivo,sans-serif;text-align:center}
+.mandos{display:none;position:absolute;inset:auto 0 0;justify-content:space-between;padding:0 1rem 5.4rem;pointer-events:none}
+.mandos div{display:flex;gap:.7rem}.mandos button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;width:5rem;height:5rem;border-radius:12px;background:rgb(31 36 43/.82);color:#fff;display:grid;place-items:center;font-weight:700}
+.mandos button:active{background:var(--placa);color:var(--tinta)}.mandos svg{width:2.2rem;height:2.2rem}
+#escenario[data-tactil="1"] .mandos{display:flex}#escenario[data-tactil="1"] .ayuda{display:none}
+#fin{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:1rem;background:rgb(31 36 43/.42)}
+#fin>div{background:#fff;color:var(--tinta);border-radius:10px;padding:1.7rem 1.9rem;width:min(27rem,100%)}
+#fin h2{font-size:clamp(2.6rem,9vw,4rem);font-variant-numeric:tabular-nums;margin:.2rem 0 .6rem}#fin p+p{margin-top:.3rem}#fin .acciones{margin-top:1.2rem}
+
+/* Cinta de velocidad */
+.vuelta{background:var(--tinta);color:#fff;padding:.9rem var(--lado) 1.15rem}
+.vuelta header{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:baseline;min-height:1.7rem}
+.vuelta h2{font-size:1.18rem;letter-spacing:-.01em;line-height:1.3}
+#curva-texto{color:#ccd2d9;flex:1;min-width:min(22rem,100%);font-size:1rem}#curva-texto strong{color:#fff}
+.cinta{position:relative;height:5.6rem;margin-top:.55rem}
+.cinta svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#cinta-area{fill:var(--asfalto2)}#cinta-linea{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+#cinta-chapa{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--placa);pointer-events:none}
+#cinta-chapa b{position:absolute;top:var(--y);left:50%;transform:translate(-50%,-50%);background:var(--placa);color:var(--tinta);font-weight:850;font-size:1.05rem;line-height:1;padding:.38rem .5rem;border-radius:4px;font-variant-numeric:tabular-nums}
+#cinta-barra{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+#cinta-barra:focus-visible~#cinta-chapa{outline:3px solid #fff;outline-offset:3px}
+#curvas{position:relative;height:2.2rem;margin-top:.45rem}
+#curvas button{position:absolute;top:0;transform:translateX(-1.05rem);display:flex;align-items:center;gap:.45rem;white-space:nowrap;font-size:.95rem;color:#ccd2d9;min-height:2.2rem;padding:0 .2rem}
+#curvas b{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:4px;background:var(--asfalto2);color:#fff;font-weight:800}
+#curvas button:hover{color:#fff}#curvas button[aria-pressed=true]{color:#fff;font-weight:650}#curvas button[aria-pressed=true] b,#curvas button:hover b{background:var(--placa);color:var(--tinta)}
+
+/* Piano: separa la pista del resto, como en el borde real */
+.piano{height:14px;background:repeating-linear-gradient(90deg,var(--rojo) 0 56px,#fff 56px 112px)}
+
+section.bloque{padding:clamp(3.4rem,8vw,6.5rem) var(--lado)}
+.bajada{max-width:36rem;margin-top:1rem;font-size:1.14rem}
+
+/* Reserva */
+.reserva{background:var(--asfalto);color:#fff}
+.reserva form{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(19rem,.88fr);gap:clamp(2rem,5vw,5rem);margin-top:2.6rem;align-items:start}
+fieldset{border:0;padding:0;min-width:0}fieldset+fieldset{margin-top:2.2rem}
+legend{font-weight:750;font-size:1.16rem;padding:0;margin-bottom:.8rem}
+.opcion{position:relative}.opcion input{position:absolute;opacity:0;width:1px;height:1px}
+.opcion:has(:focus-visible){outline:3px solid var(--placa);outline-offset:3px}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.tipos .opcion{border-radius:6px;background:var(--asfalto2);padding:.85rem 1rem;cursor:pointer;display:grid;gap:.1rem;line-height:1.35}
+.tipos strong{font-weight:750;font-size:1.08rem}.tipos span{color:#ccd2d9;font-size:.96rem}
+.dias{display:flex;gap:.45rem;overflow-x:auto;padding:4px 4px .7rem;margin:-4px;scrollbar-width:thin;scrollbar-color:#59606a transparent}
+.dias .opcion{flex:none;width:4.1rem;border-radius:6px;background:var(--asfalto2);text-align:center;padding:.55rem 0;cursor:pointer;line-height:1.2}
+.dias b{display:block;font-size:1.45rem;font-weight:850;font-stretch:108%}.dias span{color:#ccd2d9;font-size:.9rem}
+.dias .opcion:has(:disabled),.horas .opcion:has(:disabled){background:none;box-shadow:inset 0 0 0 1px #4a525d;color:#939ba5;cursor:not-allowed}.dias .opcion:has(:disabled) span,.horas .opcion:has(:disabled) span{color:#939ba5}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.9rem,1fr));gap:.45rem}
+.horas .opcion{border-radius:6px;background:var(--asfalto2);padding:.5rem .2rem;text-align:center;cursor:pointer;line-height:1.25;font-variant-numeric:tabular-nums}
+.horas b{display:block;font-weight:750;font-size:1.1rem}.horas span{color:#ccd2d9;font-size:.86rem}
+fieldset .opcion:hover:not(:has(:disabled)){background:#4a525d}fieldset .opcion:has(:checked):not(:has(:disabled)){background:#fff;color:var(--tinta)}fieldset .opcion:has(:checked):not(:has(:disabled)) span{color:#4a525d}
+.parrilla{background:#21262d;border-radius:8px;padding:1.2rem 1.2rem 1.4rem}
+.parrilla>p{color:#ccd2d9;font-size:.98rem;margin:.1rem 0 1rem}
+.meta{height:18px;background:conic-gradient(#fff 25%,#21262d 0 50%,#fff 0 75%,#21262d 0) 0 0/18px 18px}
+.cajones{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.2rem;padding:.9rem .4rem 0;max-width:21rem;margin:auto}
+.cajones button{position:relative;height:4rem;border:3px solid #fff;border-bottom:0;display:flex;align-items:center;justify-content:center;gap:.6rem;border-radius:2px 2px 0 0;color:#fff;transition:background .12s}
+.cajones button:nth-child(even){top:2.1rem}.cajones button:hover:not(:disabled){background:rgb(255 255 255/.1)}
+.cajones svg{height:2.9rem;width:auto;color:#6d7681}.cajones b{font-weight:850;font-size:1.25rem;font-stretch:108%;min-width:1.7rem}
+.cajones button[aria-pressed=true] svg{color:var(--placa)}.cajones button[aria-pressed=true] b{color:var(--tinta);background:var(--placa);border-radius:4px}
+.cajones button:disabled{border-color:#4a525d;color:#7f8791;cursor:not-allowed}.cajones button:disabled svg{opacity:.35}
+.cajones{padding-bottom:2.3rem}
+.cuenta{border-top:1px solid var(--linea);padding-top:1.1rem;margin-top:.4rem;display:grid;gap:.9rem}
+.cuenta dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem}.cuenta dd{text-align:right;font-variant-numeric:tabular-nums}
+.cuenta dt{color:#ccd2d9}.total{font-size:1.5rem;font-weight:850}dt.total{color:#fff}
+.campo{display:grid;gap:.35rem;font-weight:600}.campo input{height:3rem;border-radius:5px;border:0;padding:0 .9rem;background:#fff;color:var(--tinta);font-weight:500}
+.cuenta .placa{width:100%}#falta{color:#ffd9a0;min-height:1.5em;font-size:.98rem}
+
+/* Precios */
+.tarifas{list-style:none;padding:0;margin-top:2.4rem;border-top:3px solid var(--tinta)}
+.tarifas li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) 13rem 8.6rem;gap:.4rem 2rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid #cfd3d8}
+.tarifas p{color:#4a525d}.tarifas strong{font-size:1.9rem;font-weight:900;font-stretch:115%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.tarifas small{display:block;font-size:.92rem;color:#4a525d;font-weight:500;letter-spacing:0;font-stretch:100%;margin-top:.25rem}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:clamp(3rem,6vw,4.5rem)}
+.horario{width:100%;border-collapse:collapse;margin-top:1.1rem}.horario th{text-align:left;font-weight:500}.horario td{text-align:right;font-variant-numeric:tabular-nums}
+.horario th,.horario td{padding:.62rem .7rem;border-bottom:1px solid #dde0e4}.horario tr.hoy{background:var(--placa);font-weight:700}.horario tr.hoy th{font-weight:700}
+#estado{display:inline-flex;align-items:center;gap:.55rem;font-weight:650;margin-top:.8rem}#estado::before{content:"";width:.75rem;height:.75rem;border-radius:50%;background:#2e9b4f}#estado.cerrado::before{background:var(--rojo)}
+.antes{padding:0;list-style:none;margin-top:1.1rem;display:grid;gap:1rem}.antes strong{display:block;font-weight:750}
+
+/* Torneo */
+.torneo{background:var(--rojo);color:#fff}
+.torneo>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2.4rem,6vw,6rem);align-items:start}
+.fecha{font-style:italic;font-weight:900;font-stretch:122%;letter-spacing:-.045em;line-height:.84;font-size:clamp(4.6rem,14vw,11.5rem);margin:1.4rem 0 .2rem -.04em}
+.fecha small{display:block;font-size:.3em;letter-spacing:-.02em;margin:.2em 0 .35em .12em}.fecha small+small,.fecha small:last-child{margin:.4em 0 0 .12em}
+.programa{list-style:none;padding:0;margin:1.8rem 0;max-width:28rem}.programa li{display:flex;gap:1.2rem;padding:.5rem 0;border-bottom:1px solid rgb(255 255 255/.32)}.programa b{font-variant-numeric:tabular-nums;min-width:3.4rem}
+.tabla{background:#fff;color:var(--tinta);border-radius:8px;padding:1.4rem 1.5rem 1.6rem}
+.tabla table{width:100%;border-collapse:collapse;margin-top:1rem;font-variant-numeric:tabular-nums}.tabla th{text-align:left;font-weight:600;color:#4a525d;font-size:.94rem;padding:.3rem .4rem}.tabla td{padding:.6rem .4rem;border-top:1px solid #dde0e4}
+.tabla td:last-child,.tabla th:last-child{text-align:right;font-weight:750}.tabla td b{display:inline-grid;place-items:center;width:2rem;height:1.85rem;border-radius:4px;background:var(--placa);font-weight:850}
+
+/* Llegar */
+.llegar{background:var(--niebla)}
+.llegar>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.llegar address{font-style:normal;font-weight:650;font-size:1.2rem;margin:1.4rem 0 1rem;line-height:1.4}.llegar ul{padding:0;list-style:none;display:grid;gap:.8rem;margin-top:1.7rem}
+.mapa{width:100%;height:auto;border-radius:8px;display:block}
+.mapa text{font-family:Archivo,sans-serif}
+
+footer{background:var(--tinta);color:#fff;padding:clamp(3rem,6vw,4.6rem) var(--lado)}
+footer>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.8rem}
+footer h2{font-size:clamp(1.7rem,3.6vw,2.7rem);max-width:20ch}footer p{color:#ccd2d9;max-width:34rem;margin-top:.9rem}
+
+/* Pase */
+dialog{border:0;padding:0;margin:auto;background:none;width:min(45rem,calc(100% - 1.6rem));max-height:calc(100dvh - 1.6rem);color:var(--tinta)}
+dialog::backdrop{background:rgb(20 23 28/.72)}
+.pase{background:#fff;border-radius:10px;overflow:hidden}.pase .piano{height:12px;background-size:auto}
+.pestanas{display:flex;gap:.3rem;padding:1rem 1.4rem 0;flex-wrap:wrap}.pestanas button{padding:.6rem .95rem;border-radius:5px;font-weight:650;min-height:2.8rem}.pestanas button[aria-selected=true]{background:var(--tinta);color:#fff}.pestanas button:not([aria-selected=true]):hover{background:var(--niebla)}
+.pestanas .cerrar{margin-left:auto}
+.hoja{padding:1.2rem 1.6rem 1.7rem}.hoja h2{font-size:clamp(1.7rem,5vw,2.5rem)}
+.hoja dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem 1.4rem;margin:1.4rem 0}.hoja dt{color:#4a525d;font-size:.94rem}.hoja dd{font-weight:750;font-size:1.16rem;line-height:1.25}
+.nums{display:flex;flex-wrap:wrap;gap:.35rem}.nums b{display:grid;place-items:center;width:2.2rem;height:2rem;background:var(--placa);border-radius:4px;font-weight:850}
+.agenda{overflow-x:auto;margin-top:1rem}.agenda table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem}.agenda th{text-align:left;color:#4a525d;font-weight:600;font-size:.92rem}.agenda th,.agenda td{padding:.55rem .5rem;border-bottom:1px solid #dde0e4;white-space:nowrap}.agenda td:last-child,.agenda th:last-child{text-align:right}
+.agenda tr.nueva{background:#fff1c2;font-weight:650}
+.resumen{display:flex;flex-wrap:wrap;gap:.3rem 1.8rem;margin-top:.8rem}.resumen b{font-weight:850}
+
+@media(max-width:1240px){#curvas span{display:none}}
+@media(max-width:900px){
+ .barra nav a:not(.placa){display:none}
+ .reserva form,.torneo>div,.llegar>div,.datos{grid-template-columns:minmax(0,1fr)}
+ .tarifas li{grid-template-columns:1fr auto;gap:.3rem 1rem}.tarifas p{grid-column:1;grid-row:2}.tarifas strong{grid-row:1;grid-column:2;text-align:right}.tarifas .placa{grid-column:2;grid-row:2;justify-self:end}
+}
+@media(max-width:760px){
+ #escenario{height:clamp(540px,calc(100svh - 14rem),820px)}
+ .barra{padding-block:.8rem}.marca svg{width:38px;height:38px}.marca{font-size:1.02rem}
+ .titular{right:var(--lado);bottom:5.6rem}.titular p{margin:.7rem 0 1rem;font-size:1.04rem}
+ .vistas{left:var(--lado);right:var(--lado);bottom:1rem}.vistas button{flex:1;padding:.5rem .3rem;font-size:.95rem}
+ #escenario[data-modo=manejar] .placa{display:none}#escenario[data-modo=manejar] #fin .placa{display:inline-flex}
+ #escenario[data-modo=manejar] .barra{display:none}
+ .tablero div{min-width:6.6rem;padding:.45rem .8rem}.tablero strong{font-size:1.4rem}
+ .vuelta header{min-height:4.9rem;align-content:start}
+ .tipos{grid-template-columns:1fr}.hoja{padding-inline:1.1rem}.pestanas{padding-inline:.9rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="aviso">Sitio de muestra. El kartódromo, los precios y las reservas son inventados. <a href="../#proyectos" target="_top">Volver a la página de Daniel</a></p>
+
+<div id="escenario" data-modo="portada">
+  <canvas id="lienzo" tabindex="-1" aria-label="Pista de karting en 3D con karts dando la vuelta"></canvas>
+  <header class="barra">
+    <a class="marca" href="#escenario"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#ffc20e"/><path d="M8 13h17a9 9 0 0 1 0 18H8" fill="none" stroke="#1f242b" stroke-width="7"/><path d="M8 13h17a9 9 0 0 1 0 18H8" fill="none" stroke="#ffc20e" stroke-width="1.2" stroke-dasharray="3 3"/></svg><span>Kartódromo<br>La Horquilla</span></a>
+    <nav aria-label="Principal"><a href="#precios">Precios</a><a href="#torneo">Torneo</a><a href="#llegar">Cómo llegar</a><a class="placa" href="#reservar">Reservar</a></nav>
+  </header>
+  <div class="titular">
+    <h1>Corre en<br>La Horquilla</h1>
+    <p>793 metros, ocho curvas y karts para grandes y niños desde 8 años. Prueba la pista aquí y después ven a correrla.</p>
+    <div class="acciones"><a class="placa" href="#reservar">Reservar mi kart</a><button class="placa hueca" data-vista="manejar" type="button">Manejar una vuelta</button></div>
+  </div>
+  <div id="hud" hidden>
+    <div class="tablero"><div><small>Tu vuelta</small><strong id="t-vuelta">0:00,00</strong></div><div><small>Velocidad</small><strong id="t-vel">0</strong><span>km/h</span></div></div>
+    <div id="semaforo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="consejo">El kart acelera solo. Tú doblas y frenas.</p>
+    <div class="pasto">Estás en el pasto: vuelve a la pista</div>
+    <div class="ayuda"><kbd>↑</kbd>Acelerar <br><kbd>←</kbd><kbd>→</kbd>Doblar <br><kbd>↓</kbd>Frenar <br><kbd>R</kbd>Partir de nuevo</div>
+    <div class="mandos"><div>
+      <button type="button" data-tecla="izq" aria-label="Doblar a la izquierda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button type="button" data-tecla="der" aria-label="Doblar a la derecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button></div>
+      <button type="button" data-tecla="freno">Freno</button></div>
+  </div>
+  <div id="fin" hidden><div role="status"><p>Vuelta terminada</p><h2 id="fin-tiempo"></h2><p id="fin-texto"></p><p id="fin-mejor"></p><div class="acciones"><button class="placa" id="otra" type="button">Otra vuelta</button><a class="placa hueca" id="fin-reservar" href="#reservar">Reservar mi kart</a></div></div></div>
+  <div class="vistas" role="group" aria-label="Vista de la pista"><button type="button" data-vista="portada" aria-pressed="true">Desde arriba</button><button type="button" data-vista="abordo" aria-pressed="false">A bordo</button><button type="button" data-vista="manejar" aria-pressed="false">Manejar</button></div>
+</div>
+
+<section class="vuelta" id="pista" aria-label="Recorrido de la pista">
+  <header><h2>Velocidad en cada curva</h2><p id="curva-texto" data-base="Desliza sobre el gráfico o elige una curva para verla de cerca." aria-live="polite">Desliza sobre el gráfico o elige una curva para verla de cerca.</p></header>
+  <div class="cinta"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="cinta-area"/><path id="cinta-linea"/></svg>
+    <input id="cinta-barra" type="range" min="0" max="999" value="0" aria-label="Punto de la vuelta"><div id="cinta-chapa"><b>0</b></div></div>
+  <div id="curvas"></div>
+</section>
+<div class="piano"></div>
+
+<section class="bloque reserva" id="reservar">
+  <h2>Elige tu lugar en la parrilla</h2>
+  <p class="bajada">Cada tanda sale con 12 karts. Escoge el día, la hora y los números que quieres manejar.</p>
+  <form id="formulario" novalidate>
+    <div>
+      <fieldset><legend>Qué quieres correr</legend><div class="tipos" id="tipos"></div></fieldset>
+      <fieldset><legend>Día</legend><div class="dias" id="dias" tabindex="-1"></div></fieldset>
+      <fieldset><legend>Hora</legend><div class="horas" id="horas"></div></fieldset>
+    </div>
+    <div class="parrilla">
+      <h3 id="parrilla-titulo"></h3><p id="parrilla-sub"></p>
+      <div class="meta" aria-hidden="true"></div>
+      <div class="cajones" id="cajones" role="group" aria-label="Karts de la tanda"></div>
+      <div class="cuenta"><dl id="cuenta"></dl>
+        <label class="campo">Nombre para la reserva<input id="nombre" name="nombre" autocomplete="off" maxlength="40"></label>
+        <p id="falta" role="status"></p>
+        <button class="placa" type="submit">Confirmar reserva</button></div>
+    </div>
+  </form>
+</section>
+
+<section class="bloque" id="precios">
+  <h2>Precios por persona</h2>
+  <p class="bajada">Incluyen casco, balaclava y clase de seguridad. De martes a jueves tienes 20 % de descuento, salvo en el torneo.</p>
+  <ul class="tarifas" id="tarifas"></ul>
+  <div class="datos">
+    <div><h3>Horarios</h3><p id="estado"></p><table class="horario"><tbody id="horario"></tbody></table></div>
+    <div><h3>Antes de correr</h3><ul class="antes">
+      <li><strong>Llega 20 minutos antes</strong>Alcanzas a firmar, probarte el casco y tomar la clase.</li>
+      <li><strong>Zapatos cerrados y pelo tomado</strong>El buzo y los guantes los ponemos nosotros.</li>
+      <li><strong>Estatura mínima de 1,30 m para niños y 1,50 m para adultos</strong>Los menores de 18 corren con autorización de un adulto.</li>
+      <li><strong>Si llueve, cambias la fecha sin costo</strong>Te avisamos con dos horas de anticipación.</li></ul></div>
+  </div>
+</section>
+
+<section class="bloque torneo" id="torneo"><div>
+  <div><h2>Copa La Horquilla, cuarta fecha</h2>
+    <p class="fecha" id="fecha-torneo"></p>
+    <ol class="programa"><li><b>15:30</b>Acreditación y clase de pilotos</li><li><b>16:15</b>Clasificación, una vuelta rápida</li><li><b>17:15</b>Semifinales de 10 vueltas</li><li><b>18:30</b>Final de 18 vueltas y podio</li></ol>
+    <a class="placa" id="inscribir" href="#reservar">Inscribirme en la Copa</a></div>
+  <div class="tabla"><h3>Así va el campeonato</h3><table><thead><tr><th>Kart</th><th>Piloto</th><th>Mejor vuelta</th><th>Puntos</th></tr></thead><tbody id="puntajes"></tbody></table></div>
+</div></section>
+
+<section class="bloque llegar" id="llegar"><div>
+  <div><h2>Cómo llegar</h2><address>Camino El Estanque, kilómetro 4<br>Ruta 5 Sur, salida Los Álamos</address>
+    <button class="placa" id="copiar" type="button">Copiar dirección</button>
+    <ul><li><strong>En auto:</strong> 45 minutos desde Santiago. Estacionamiento gratis para 90 autos.</li><li><strong>En bus:</strong> bájate en el cruce Los Álamos. Desde ahí pasa un furgón nuestro cada 30 minutos, sábados y domingos.</li></ul></div>
+  <svg class="mapa" viewBox="0 0 760 520" role="img" aria-label="Mapa de acceso: desde la Ruta 5 Sur, salida Los Álamos, cuatro kilómetros por el Camino El Estanque">
+    <rect width="760" height="520" fill="#dde3d3"/><path d="M0 0h250L190 520H0z" fill="#d3dbc6"/><path d="M430 0h330v150L520 190z" fill="#d6ddca"/><path d="M400 520 520 330l240 60v130z" fill="#cfd8c0"/>
+    <path d="M0 412c130-30 190 34 320 8s240-88 440-40" fill="none" stroke="#9cc3d6" stroke-width="13"/>
+    <path d="M268-10 210 530" stroke="#fff" stroke-width="26"/><path d="M268-10 210 530" stroke="#f0a92b" stroke-width="18"/><path d="M268-10 210 530" stroke="#fff" stroke-width="2" stroke-dasharray="12 10"/>
+    <path d="M0 250 238 262M560 520 520 300 640-10" fill="none" stroke="#fff" stroke-width="10"/>
+    <path id="ruta" d="M263 60 247 210q-4 40 36 42l140 6q50 4 97 42l52 26" fill="none" stroke="#c9251b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M247 236q0 22 36 22l140 6" fill="none"/>
+    <circle cx="263" cy="60" r="11" fill="#fff" stroke="#c9251b" stroke-width="6"/>
+    <g transform="translate(618 344)"><ellipse rx="92" ry="60" fill="#b9c792"/><path id="mini" fill="none" stroke="#2b3139" stroke-width="7" stroke-linejoin="round"/></g>
+    <g font-size="19" fill="#1f242b" font-weight="650"><text x="290" y="66">Desde Santiago</text><text transform="translate(188 500) rotate(-84)" font-size="17">Ruta 5 Sur</text><text x="288" y="232">Salida Los Álamos</text><text transform="translate(330 288) rotate(3)" font-size="17">Camino El Estanque</text><text x="30" y="396" font-size="17" fill="#40687a">Estero Los Álamos</text></g>
+    <g transform="translate(618 262)"><rect x="-96" y="-23" width="192" height="42" rx="5" fill="#ffc20e"/><path d="m-9 18 9 12 9-12z" fill="#ffc20e"/><text text-anchor="middle" y="6" font-size="21" font-weight="850" font-style="italic" fill="#1f242b">La Horquilla</text></g>
+    <g transform="translate(712 52)" fill="#1f242b"><path d="m0-22 9 24-9-6-9 6z"/><text y="24" text-anchor="middle" font-size="17" font-weight="700">N</text></g>
+  </svg></div></section>
+
+<footer><div><div><h2>¿Tienes un negocio que recibe reservas?</h2><p>Este sitio es una muestra. El tuyo puede llevar tu local, tus precios y tu propio sistema de agenda.</p></div><a class="placa" href="../#contacto" target="_top">Conversar con Daniel</a></div></footer>
+
+<dialog id="pase" aria-labelledby="pase-titulo"><div class="pase"><div class="piano"></div>
+  <div class="pestanas" role="tablist"><button role="tab" type="button" id="p1" aria-controls="h1" aria-selected="true">Tu pase</button><button role="tab" type="button" id="p2" aria-controls="h2" aria-selected="false">Lo que ve el kartódromo</button><button class="cerrar" type="button" id="cerrar">Cerrar</button></div>
+  <div class="hoja" id="h1" role="tabpanel" aria-labelledby="p1"><h2 id="pase-titulo"></h2><dl id="pase-datos"></dl><button class="placa" id="calendario" type="button">Guardar en mi calendario</button></div>
+  <div class="hoja" id="h2" role="tabpanel" aria-labelledby="p2" hidden><h2 id="agenda-titulo"></h2><p class="resumen" id="agenda-resumen"></p><div class="agenda"><table><thead><tr><th>Hora</th><th>Nombre</th><th>Actividad</th><th>Karts</th><th>Total</th></tr></thead><tbody id="agenda"></tbody></table></div></div>
+</div></dialog>
+<script src="sitio.js" defer></script>
+<script src="pista.js" type="module"></script>
+</body>
+</html>
