@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivero El Maitén, plantas para tu casa y tu patio</title>
+<meta name="description" content="Sitio de muestra: catálogo de un vivero inventado con pedidos listos para WhatsApp.">
+<style>
+@font-face{font-family:Caprasimo;src:url(../fuentes/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(../fuentes/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--cielo:#BFE0EE;--hoja:#2F6B2C;--hoja-clara:#7DB547;--tierra:#432B1C;--flor:#F7C331;--papel:#fff;--linea:#DCE5D8}
+*{box-sizing:border-box;margin:0}
+body{font:1rem/1.55 Nunito,system-ui,sans-serif;color:var(--tierra);background:var(--papel)}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tierra);outline-offset:3px}
+.aviso{background:var(--tierra);color:#fff;padding:.55rem 1rem;text-align:center;font-size:.95rem}
+.aviso a{color:var(--flor)}
+.ancho{max-width:1120px;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.portada{background:var(--cielo);overflow:hidden}
+.portada .ancho{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:end;min-height:430px}
+.portada-texto{padding-block:3.5rem}
+.marca{font-family:Caprasimo;font-size:1.35rem;margin-bottom:2rem;color:var(--hoja)}
+h1{font-size:clamp(2.5rem,6vw,4.4rem)}
+.portada p{font-size:1.15rem;max-width:32ch;margin-block:1rem 1.6rem}
+.boton{display:inline-block;background:var(--hoja);color:#fff;border:0;border-radius:999px;padding:.8rem 1.5rem;font-weight:800;text-decoration:none}
+.boton:hover{background:#24551F}
+.boton:disabled{background:#C9D3C4;color:#5B6657;cursor:not-allowed}
+.fila-plantas{display:flex;align-items:end;justify-content:center;height:100%}
+.fila-plantas svg{width:38%;margin-inline:-3%;flex:none}
+.fila-plantas svg:nth-child(2){width:46%}
+.tienda{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;padding-block:3rem;align-items:start}
+.tienda h2{font-size:2.1rem}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem 1.5rem}
+.filtros button{background:none;border:2px solid var(--linea);border-radius:999px;padding:.45rem 1.05rem;font-weight:700}
+.filtros button[aria-pressed=true]{background:var(--flor);border-color:var(--flor)}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:2rem 1.4rem;list-style:none;padding:0}
+.catalogo .foto{background:#EDF4E7;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;padding:1rem .5rem 0;display:grid;place-items:end center;height:215px;overflow:hidden}
+.catalogo li:nth-child(3n+2) .foto{background:#E1F0F6}
+.catalogo li:nth-child(3n) .foto{background:#FDF1CF}
+.catalogo svg{height:195px;width:auto}
+.catalogo h3{font-size:1.25rem;margin-top:.8rem}
+.catalogo p{font-size:.95rem;color:#6A5445}
+.compra{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
+.compra strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.compra button{background:none;border:2px solid var(--hoja);color:var(--hoja);border-radius:999px;padding:.35rem .95rem;font-weight:800}
+.compra button:hover{background:var(--hoja);color:#fff}
+.pedido{position:sticky;top:1rem;border:2px solid var(--tierra);border-radius:18px;padding:1.3rem}
+.pedido h2{font-size:1.5rem}
+.lineas{list-style:none;padding:0;margin-block:.8rem}
+.lineas li{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:center;padding-block:.5rem;border-bottom:1px solid var(--linea)}
+.cant{display:flex;align-items:center;gap:.35rem;font-variant-numeric:tabular-nums}
+.cant button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--linea);background:none;font-weight:800;line-height:1}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin-bottom:1rem}
+.pedido label{display:block;font-weight:700;margin-bottom:.8rem}
+.pedido input,.pedido select{width:100%;margin-top:.25rem;padding:.6rem .75rem;border:1.5px solid #B9C6B2;border-radius:10px;background:#fff}
+.pedido .boton{width:100%}
+dialog{border:0;border-radius:20px;padding:0;max-width:410px;width:calc(100% - 2rem);margin:auto;color:var(--tierra)}
+dialog::backdrop{background:rgb(67 43 28/.55)}
+.chat-barra{background:var(--hoja);color:#fff;padding:1rem 1.2rem;font-weight:800}
+.chat{background:#E8E1D6;padding:1.2rem}
+.globo{background:#DDF5CC;border-radius:14px 14px 3px 14px;padding:.8rem 1rem;white-space:pre-line;margin-left:1.5rem}
+.chat-pie{padding:1.2rem}
+.chat-pie p{margin-bottom:1rem}
+.datos{background:var(--hoja);color:#fff;padding-block:2.5rem}
+.datos .ancho{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.datos h3{font-size:1.25rem;margin-bottom:.3rem;color:var(--flor)}
+.ir-pedido{display:none}
+@media(max-width:860px){.ir-pedido:not([hidden]){display:block;position:fixed;inset:auto 1rem 1rem;text-align:center;box-shadow:0 6px 20px rgb(67 43 28/.35)}.portada .ancho,.tienda{grid-template-columns:1fr}.portada-texto{padding-block:2.2rem 0}.fila-plantas{max-height:240px}.fila-plantas svg{width:32%}.fila-plantas svg:nth-child(2){width:38%}.pedido{position:static}.datos .ancho{grid-template-columns:1fr;gap:1.2rem}}
+@media(max-width:480px){.catalogo{grid-template-columns:1fr 1fr;gap:1.6rem .9rem}.catalogo .foto{height:165px}.catalogo svg{height:150px}.compra{flex-wrap:wrap;gap:.4rem}}
+</style>
+</head>
+<body>
+<p class="aviso">Sitio de muestra. El vivero y sus precios son inventados. <a href="../#proyectos">Volver a la página de Daniel</a></p>
+<header class="portada"><div class="ancho">
+  <div class="portada-texto">
+    <p class="marca">Vivero El Maitén</p>
+    <h1>Plantas que sí sobreviven en tu casa</h1>
+    <p>Dinos cuánta luz tienes y te mostramos las que van a estar bien ahí.</p>
+    <a class="boton" href="#plantas">Ver las plantas</a>
+  </div>
+  <div class="fila-plantas" id="fila" aria-hidden="true"></div>
+</div></header>
+<main class="ancho tienda" id="plantas">
+  <section>
+    <h2>¿Cuánta luz le llega?</h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por luz"></div>
+    <ul class="catalogo" id="catalogo"></ul>
+  </section>
+  <aside class="pedido" aria-labelledby="t-pedido">
+    <h2 id="t-pedido">Tu pedido</h2>
+    <div id="vacio"><p style="margin-top:.6rem">Agrega una planta y aquí verás el total.</p></div>
+    <form id="form" hidden>
+      <ul class="lineas" id="lineas"></ul>
+      <p class="total"><span>Total</span><span id="total"></span></p>
+      <label>Tu nombre<input id="nombre" autocomplete="given-name" required></label>
+      <label>¿Cómo lo recibes?<select id="entrega"><option>Lo retiro en el vivero</option><option>Despacho a domicilio</option></select></label>
+      <button class="boton">Enviar pedido por WhatsApp</button>
+    </form>
+  </aside>
+</main>
+<footer class="datos"><div class="ancho">
+  <div><h3>Horario</h3><p>Martes a domingo, de 9:30 a 18:30</p></div>
+  <div><h3>Dirección</h3><p>Camino de ejemplo 123, Paine</p></div>
+  <div><h3>Despacho</h3><p>Miércoles y sábado, dentro de la comuna</p></div>
+</div></footer>
+<a class="boton ir-pedido" id="ir-pedido" href="#t-pedido" hidden></a>
+<dialog id="chat" aria-labelledby="t-chat">
+  <p class="chat-barra" id="t-chat">Así le llega al vivero</p>
+  <div class="chat"><p class="globo" id="mensaje"></p></div>
+  <div class="chat-pie"><p>En un sitio real, este botón abre WhatsApp con el mensaje ya escrito.</p><button class="boton" id="cerrar">Seguir mirando</button></div>
+</dialog>
+<script>
+const MACETA=c=>`<path d="M58 172h84l-9 58H67z" fill="${c}"/><path d="M52 160h96v16H52z" fill="${c}"/><path d="M52 173h96v4H52z" fill="#432B1C" opacity=".22"/>`;
+const hoja=(x,y,l,a,w,c)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0C${w} ${-l*.35} ${w*.8} ${-l*.8} 0 ${-l}C${-w*.8} ${-l*.8} ${-w} ${-l*.35} 0 0Z" fill="${c}"/>`;
+const tallo=(d,c="#4E7F32",g=3.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${g}" stroke-linecap="round"/>`;
+const V=["#2F6B2C","#3F8238","#5C9A3C","#7DB547"];
+const DIB={
+ lavanda(){let s="";[[-34,58],[-20,28],[-6,44],[8,18],[22,40],[36,62]].forEach(([d,y],i)=>{const x=100+d*1.5;s+=tallo(`M100 162Q${100+d*.5} 110 ${x} ${y+30}`,V[i%3]);for(let k=0;k<6;k++)s+=`<ellipse cx="${x+(k%2?4:-4)}" cy="${y+k*7}" rx="6.5" ry="5" fill="${k%2?'#7A5BB5':'#9477CC'}"/>`});for(let i=0;i<9;i++)s+=hoja(100+(i-4)*5,163,42,(i-4)*13,5,V[i%4]);return s},
+ suculenta(){let s="";for(let r=0;r<3;r++){const n=[9,7,5][r],l=[62,46,30][r];for(let i=0;i<n;i++)s+=hoja(100,160,l,-86+172*i/(n-1),[15,14,11][r],["#4C8F79","#6BAF94","#93CCB2"][r])}return s},
+ monstera(){let s="";[[-46,72,-28,54],[38,52,22,60],[-8,34,-4,66],[56,104,48,40],[-60,118,-55,36]].forEach(([dx,y,a,l],i)=>{const x=100+dx;s+=tallo(`M100 162Q${100+dx*.25} ${y+50} ${x} ${y+l*.3}`);s+=hoja(x,y+l*.55,l*1.15,a,l*.62,V[i%3]);for(let k=0;k<3;k++)for(const m of[-1,1])s+=`<path transform="translate(${x} ${y+l*.55}) rotate(${a})" d="M${m*l*.12} ${-l*(.3+k*.22)}L${m*l*.36} ${-l*(.35+k*.23)}" stroke="#EDF4E7" stroke-width="3.5" stroke-linecap="round"/>`});return s},
+ aji(){let s=tallo("M100 162V62",V[1],5);[[-1,130],[1,116],[-1,98],[1,82]].forEach(([m,y])=>{s+=tallo(`M100 ${y}Q${100+m*20} ${y-8} ${100+m*38} ${y-4}`)});[[62,122,-70],[138,110,68],[64,92,-52],[136,76,50],[100,66,-8],[84,72,-40],[118,70,34],[82,132,-80],[120,128,78]].forEach(([x,y,a],i)=>s+=hoja(x,y,38,a,12,V[i%4]));[[72,128],[126,116],[78,100],[122,84],[104,102]].forEach(([x,y],i)=>s+=`<path d="M${x} ${y}q9 4 6 20q-2 9-7 13q0-10-4-18q-3-10 5-15z" fill="${i==3?'#F7C331':'#D9342B'}"/>`);return s},
+ romero(){let s="";[-40,-24,-8,8,24,40].forEach((d,i)=>{const h=[84,52,34,42,58,90][i],x=100+d*1.35;s+=tallo(`M100 162Q${100+d*.4} 120 ${x} ${h}`,"#6B5A3A",3);for(let k=0;k<9;k++){const t=k/9,px=x+(100-x)*t*t,py=h+(158-h)*t;s+=hoja(px,py+4,17,-58,2.8,V[(i+k)%3])+hoja(px,py+4,17,58,2.8,V[(i+k+1)%3])}});return s},
+ colgante(){let s="";[[42,214,-1],[160,206,1],[70,96,-1],[132,88,1],[100,70,1],[28,150,-1],[176,146,1]].forEach(([x,y,m],i)=>{s+=tallo(`M100 160Q${x} ${Math.min(y,150)-40} ${x} ${y}`,V[1],2.6);for(let k=0;k<4;k++){const t=k/4,px=x+(100-x)*t*t*.9,py=y-(y-140)*t*(y>130?1:-.8);s+=hoja(px,py,27,(k%2?1:-1)*(58+k*6),13,V[(i+k)%4])}});return s},
+ tomate(){let s=tallo("M100 162V38",V[1],4.5)+`<path d="M108 162V30" stroke="#A9835A" stroke-width="4"/>`;[[-1,134],[1,118],[-1,100],[1,84],[-1,66],[1,54]].forEach(([m,y],i)=>{s+=tallo(`M100 ${y}q${m*18} -8 ${m*36} 0`);for(let k=0;k<4;k++)s+=hoja(100+m*(14+k*8),y-3,22,m*(k%2?125:55),7,V[(i+k)%4])});[[80,120],[72,130],[84,133],[124,104],[132,113],[121,117],[82,84],[74,92]].forEach(([x,y],i)=>s+=`<circle cx="${x}" cy="${y}" r="7" fill="${i%4==3?'#F28C28':'#D9342B'}"/>`);return s},
+ gomero(){let s=tallo("M100 162Q96 100 102 34","#6B5A3A",5);[[1,140],[-1,126],[1,108],[-1,92],[1,76],[-1,60],[1,46],[-1,36]].forEach(([m,y],i)=>s+=hoja(100,y,60-i*3,m*(68-i*6),17,["#1F4D2B","#2F6B2C","#29603A"][i%3])+`<path transform="translate(100 ${y}) rotate(${m*(68-i*6)})" d="M0 -4V${-(50-i*3)}" stroke="#7DB547" stroke-width="1.6"/>`);return s}
+};
+const M=["#C4683B","#5B7F9B","#D9A441","#8A5A44"];
+const dibujo=(t,i)=>`<svg viewBox="0 0 200 232" role="img" aria-label="Dibujo de ${t}">${(t=="colgante"?MACETA(M[i%4])+DIB[t]():DIB[t]()+MACETA(M[i%4]))}</svg>`;
+const P=[
+ {id:1,n:"Lavanda",d:"lavanda",l:"Sol directo",p:3990,t:"Riego una vez por semana. Atrae abejas."},
+ {id:2,n:"Monstera",d:"monstera",l:"Luz de ventana",p:14990,t:"Crece rápido y pide poco espacio al principio."},
+ {id:3,n:"Suculenta",d:"suculenta",l:"Sol directo",p:2490,t:"Riega solo cuando la tierra esté bien seca."},
+ {id:4,n:"Potus",d:"colgante",l:"Poca luz",p:5990,t:"Ideal si es tu primera planta."},
+ {id:5,n:"Ají cacho de cabra",d:"aji",l:"Sol directo",p:2990,t:"Da ají desde mediados de verano."},
+ {id:6,n:"Gomero",d:"gomero",l:"Luz de ventana",p:12990,t:"Límpiale las hojas una vez al mes."},
+ {id:7,n:"Tomate cherry",d:"tomate",l:"Sol directo",p:2990,t:"Necesita un tutor y riego parejo."},
+ {id:8,n:"Romero",d:"romero",l:"Sol directo",p:3490,t:"Aguanta bien el calor y la sequía."}
+];
+const $=i=>document.getElementById(i),clp=n=>"$"+n.toLocaleString("es-CL");
+let luz="Todas",carro={};
+$("fila").innerHTML=["lavanda","monstera","tomate"].map(dibujo).join("");
+function filtros(){$("filtros").innerHTML=["Todas","Sol directo","Luz de ventana","Poca luz"].map(f=>`<button type="button" aria-pressed="${f==luz}" data-l="${f}">${f}</button>`).join("")}
+function catalogo(){$("catalogo").innerHTML=P.filter(p=>luz=="Todas"||p.l==luz).map(p=>`<li><div class="foto">${dibujo(p.d,p.id)}</div><h3>${p.n}</h3><p>${p.t}</p><div class="compra"><strong>${clp(p.p)}</strong><button type="button" data-a="${p.id}" aria-label="Agregar ${p.n}">Agregar</button></div></li>`).join("")}
+function pedido(){const l=P.filter(p=>carro[p.id]);$("vacio").hidden=l.length>0;$("form").hidden=!l.length;$("lineas").innerHTML=l.map(p=>`<li><span>${p.n}</span><span class="cant"><button type="button" data-m="${p.id}" aria-label="Quitar una ${p.n}">-</button>${carro[p.id]}<button type="button" data-a="${p.id}" aria-label="Sumar una ${p.n}">+</button></span><span>${clp(p.p*carro[p.id])}</span></li>`).join("");$("total").textContent=clp(l.reduce((s,p)=>s+p.p*carro[p.id],0));$("ir-pedido").hidden=!l.length;$("ir-pedido").textContent=`Ver pedido, ${$("total").textContent}`}
+new IntersectionObserver(([x])=>$("ir-pedido").style.visibility=x.isIntersecting?"hidden":"").observe(document.querySelector(".pedido"));
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const{l,a,m}=b.dataset;if(l){luz=l;filtros();catalogo();document.querySelector(`[data-l="${l}"]`).focus()}if(a){carro[a]=(carro[a]||0)+1;pedido()}if(m){if(--carro[m]<1)delete carro[m];pedido()}});
+$("form").addEventListener("submit",e=>{e.preventDefault();const l=P.filter(p=>carro[p.id]);$("mensaje").textContent=`Hola, soy ${$("nombre").value.trim()}. Quiero pedir:\n${l.map(p=>`${carro[p.id]} x ${p.n}`).join("\n")}\n\nTotal: ${$("total").textContent}\n${$("entrega").value}`;$("chat").showModal()});
+$("cerrar").onclick=()=>$("chat").close();
+filtros();catalogo();pedido();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Godoy, desarrollo de apps y sistemas web</title>
+<meta name="description" content="Desarrollo de aplicaciones móviles, sistemas de venta y páginas web para empresas. Prueba mis proyectos en el navegador.">
+<meta name="theme-color" content="#0D1524">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daniel Godoy, desarrollo de apps y sistemas web">
+<meta property="og:description" content="Aplicaciones móviles y sistemas web para empresas. Prueba mis proyectos en el navegador.">
+<meta property="og:url" content="https://darkjockeer.github.io/">
+<meta property="og:image" content="https://darkjockeer.github.io/img/vista-previa.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(fuentes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(fuentes/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--noche:#0D1524;--noche-2:#141F33;--perla:#F2F4F8;--bruma:#A9B4C8;--hielo:#B9CDF0;--filo:rgb(255 255 255/.13);--tinta:#121B2C;--tinta-suave:#55607A;--filo-claro:#D3D9E4}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--noche)}
+body{font:1.08rem/1.65 Hanken,system-ui,sans-serif;color:var(--perla);background:var(--noche);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,3.7rem)}
+h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:400;letter-spacing:-.012em;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--hielo);outline-offset:4px}
+.ancho{max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.boton{display:inline-block;border:0;border-radius:999px;padding:.85rem 1.7rem;font:600 1rem/1.3 Hanken,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--perla);color:var(--tinta);transition:background .2s}
+.boton:hover{background:#fff}
+.sutil{background:none;color:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.38)}
+.sutil:hover{background:rgb(255 255 255/.09)}
+
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.6rem}
+nav strong{font:400 1.2rem Jost,sans-serif}
+nav div{display:flex;gap:2.2rem}
+nav a{text-decoration:none;color:var(--bruma);transition:color .2s}
+nav a:hover{color:#fff}
+
+.portada{position:relative;overflow:hidden;background:radial-gradient(ellipse 62% 58% at 50% 84%,#4C6CA6 0,#2A4170 32%,#17243F 62%,var(--noche) 100%)}
+.titular{text-align:center;padding-top:clamp(2.5rem,6vw,4.6rem)}
+h1{font-size:clamp(2.7rem,7vw,5.6rem)}
+.titular p{font-size:clamp(1.1rem,1.7vw,1.3rem);max-width:46ch;margin:1.5rem auto 2.2rem;color:#D3DBEA;text-wrap:balance}
+.acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+.escena{position:relative;width:min(1000px,90%);margin:clamp(3rem,6vw,4.5rem) auto 0;height:clamp(250px,42vw,500px)}
+.ventana{position:absolute;inset:0 0 auto;border-radius:16px 16px 0 0;background:#0F131A;border:1px solid rgb(255 255 255/.2);border-bottom:0;box-shadow:0 50px 110px rgb(3 8 18/.7);overflow:hidden}
+.ventana img{width:100%;height:auto;display:block;padding:18px 18px 0}
+.telefono{position:absolute;right:-4%;top:13%;width:clamp(112px,23%,232px);border-radius:clamp(20px,3vw,38px);padding:3px;background:linear-gradient(140deg,#8D99B0,#2A3345 30%,#1A2130 60%,#76829A);box-shadow:0 40px 80px rgb(3 8 18/.75)}
+.telefono img{display:block;width:100%;height:auto;border-radius:clamp(17px,2.8vw,35px);border:clamp(4px,.6vw,7px) solid #06090F}
+@media(prefers-reduced-motion:no-preference){.escena{animation:subir 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes subir{from{transform:translateY(46px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.seccion{padding-block:clamp(5rem,11vw,9rem)}
+.bajada{font-size:1.2rem;color:var(--bruma);max-width:54ch;margin-top:1.2rem}
+.proyecto{margin-top:clamp(3.5rem,7vw,6rem)}
+.pantalla{position:relative;aspect-ratio:1.9;border-radius:16px;overflow:hidden;border:1px solid var(--filo);background:#0F131A}
+.pantalla img,.pantalla iframe{width:100%;height:100%;border:0;display:block;object-fit:cover;object-position:top}
+.pantalla::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgb(8 13 24/.78));pointer-events:none}
+.pantalla.viva{aspect-ratio:auto;height:min(80vh,740px)}
+.pantalla.viva::after{content:none}
+.pantalla .boton{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:1;white-space:nowrap}
+.ficha{display:grid;grid-template-columns:1fr 1.35fr;gap:.8rem 3.5rem;margin-top:2rem}
+.ficha p{color:#D3DBEA;max-width:60ch}
+.ficha .nota{color:var(--bruma);font-size:1rem;margin-top:.7rem}
+
+.claro{background:var(--perla);color:var(--tinta)}
+.claro .bajada,.claro .cuando{color:var(--tinta-suave)}
+.claro .boton{background:var(--tinta);color:#fff}
+.claro .boton:hover{background:#22304B}
+.claro :focus-visible{outline-color:var(--tinta)}
+.servicios{display:grid;grid-template-columns:repeat(3,1fr);margin-block:clamp(2.5rem,5vw,4rem) 3rem;padding:0;list-style:none}
+.servicios li{padding-inline:2.2rem;border-left:1px solid var(--filo-claro)}
+.servicios li:first-child{padding-left:0;border:0}
+.servicios p{margin-top:.9rem;color:var(--tinta-suave)}
+
+.trayectoria{display:grid;grid-template-columns:1fr 1.35fr;gap:3rem 3.5rem;align-items:start}
+.trayectoria .boton{margin-top:2rem}
+.hitos{border-top:1px solid var(--filo-claro)}
+.hitos article{padding-block:1.7rem;border-bottom:1px solid var(--filo-claro)}
+.hitos p{margin-top:.4rem;max-width:60ch}
+.claro+.claro .seccion{padding-top:0}
+
+.contacto{text-align:center;background:radial-gradient(ellipse 60% 90% at 50% 125%,#35528A 0,#17243F 55%,var(--noche) 100%)}
+.contacto .correo{display:inline-block;margin-top:1.8rem;font:300 clamp(1.3rem,4vw,2.4rem) Jost,sans-serif;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:rgb(255 255 255/.45);transition:text-decoration-color .2s}
+.contacto .correo:hover{text-decoration-color:#fff}
+.contacto p{margin-top:2rem;color:var(--bruma)}
+.contacto p a{margin-inline:.9rem;color:#fff;text-underline-offset:.25em}
+
+@media(max-width:860px){
+ nav div{gap:1.2rem}nav .opcional{display:none}
+ .escena{width:112%;margin-left:-3%;height:330px}
+ .ventana{inset:0 0 auto 12%}
+ .telefono{right:auto;left:8%;top:26px;width:150px;border-radius:25px}
+ .telefono img{border-radius:22px;border-width:5px}
+ .ficha,.trayectoria,.servicios{grid-template-columns:1fr}
+ .pantalla{height:auto;aspect-ratio:4/3}.pantalla .boton{bottom:1.2rem}
+ .servicios li,.servicios li:first-child{padding:1.6rem 0;border:0;border-top:1px solid var(--filo-claro)}
+}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="ancho">
+    <nav aria-label="Principal"><strong>Daniel Godoy</strong><div>
+      <a href="#proyectos">Proyectos</a><a href="#servicios" class="opcional">Servicios</a><a href="#trayectoria" class="opcional">Trayectoria</a><a href="#contacto">Contacto</a>
+    </div></nav>
+    <div class="titular">
+      <h1>Apps y sistemas hechos a la medida de tu trabajo</h1>
+      <p>Soy Daniel Godoy, desarrollador móvil y web. Desde 2022 creo aplicaciones que las empresas usan en su operación diaria.</p>
+      <div class="acciones"><a class="boton" href="#proyectos">Ver proyectos</a><a class="boton sutil" href="CV_Daniel_Godoy.pdf" download>Descargar CV</a></div>
+    </div>
+  </div>
+  <div class="escena">
+    <div class="ventana"><img src="img/rutasync-panel.webp" width="1028" height="740" alt="Panel de supervisor de RutaSync en un computador"></div>
+    <div class="telefono"><img src="img/rutasync-telefono.webp" width="390" height="800" alt="RutaSync en el teléfono del repartidor, con código escaneado y firma"></div>
+  </div>
+</header>
+
+<main>
+<section class="seccion ancho" id="proyectos">
+  <h2>Proyectos que puedes probar</h2>
+  <p class="bajada">Funcionan en tu navegador, sin instalar nada y con datos de ejemplo.</p>
+
+  <article class="proyecto">
+    <div class="pantalla"><img src="img/rutasync.webp" alt="" loading="lazy"><a class="boton" href="https://darkjockeer.github.io/rutasync/" target="_blank" rel="noopener" data-titulo="RutaSync">Probar RutaSync</a></div>
+    <div class="ficha"><h3>Entregas que no dependen de internet</h3><div>
+      <p>El repartidor registra cada entrega aunque pierda la señal. Cuando vuelve, la oficina recibe todo en orden y sin duplicados.</p>
+      <p class="nota">Proyecto demostrativo en Flutter. <a href="https://darkjockeer.github.io/rutasync/" target="_blank" rel="noopener">Abrir en otra pestaña</a></p></div></div>
+  </article>
+
+  <article class="proyecto">
+    <div class="pantalla"><img src="img/vivero.webp" alt="" loading="lazy"><a class="boton" href="muestra-vivero/" target="_blank" rel="noopener" data-titulo="Tienda de muestra">Probar la tienda</a></div>
+    <div class="ficha"><h3>Una tienda que recibe pedidos por WhatsApp</h3><div>
+      <p>El cliente elige sus productos, ve el total y envía el pedido ya escrito. El negocio lo recibe listo para preparar.</p>
+      <p class="nota">Sitio de muestra de un vivero ficticio. <a href="muestra-vivero/" target="_blank" rel="noopener">Abrir en otra pestaña</a></p></div></div>
+  </article>
+</section>
+
+<div class="claro">
+<section class="seccion ancho" id="servicios">
+  <h2>Servicios para empresas y negocios</h2>
+  <ul class="servicios">
+    <li><h3>Ventas e inventario</h3><p>Ventas con lector de código de barras, stock al día y reportes. En celulares Android y computadores con Windows.</p></li>
+    <li><h3>Apps para equipos</h3><p>Registro de entregas, visitas y controles fuera de la oficina, con o sin conexión.</p></li>
+    <li><h3>Páginas web</h3><p>Sitios rápidos con catálogo, precios y pedidos que llegan directo a tu WhatsApp.</p></li>
+  </ul>
+  <a class="boton" href="mailto:daniel.godoy.ca@gmail.com?subject=Quiero%20conversar%20sobre%20un%20proyecto&body=Hola%20Daniel%3A%0A%0AMi%20negocio%20es%3A%0ALo%20que%20necesito%20es%3A">Solicitar una propuesta</a>
+</section>
+</div>
+<div class="claro">
+<section class="seccion ancho trayectoria" id="trayectoria">
+  <div><h2>Trayectoria</h2><a class="boton" href="CV_Daniel_Godoy.pdf" download>Descargar CV</a></div>
+  <div class="hitos">
+    <article><h3>Desarrollador móvil y web, PT&amp;I Chile</h3><p class="cuando">Febrero de 2022 a hoy</p><p>Apps en Flutter y sistemas web en PHP para trabajo en terreno, con sincronización sin conexión, reportes y soporte a usuarios.</p></article>
+    <article><h3>Analista Programador Computacional, Duoc UC</h3><p class="cuando">2019 a 2022</p></article>
+    <article><h3>Tecnologías</h3><p>Flutter, Dart, PHP, JavaScript, SQL, MySQL, SQL Server, SQLite, Firebase, APIs REST y Git.</p></article>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="seccion contacto" id="contacto"><div class="ancho">
+  <h2>Conversemos sobre tu proyecto</h2>
+  <a class="correo" href="mailto:daniel.godoy.ca@gmail.com">daniel.godoy.ca@gmail.com</a>
+  <p><a href="https://www.linkedin.com/in/daniel-godoy-5b989b261/">LinkedIn</a><a href="https://github.com/darkjockeer">GitHub</a></p>
+  <p>Paine, Región Metropolitana, Chile</p>
+</div></footer>
+
+<script>
+// En computador la app se abre dentro de la página; en celular, a pantalla completa.
+document.querySelectorAll(".pantalla .boton").forEach(b=>b.addEventListener("click",e=>{
+  if(matchMedia("(max-width:860px)").matches)return;
+  e.preventDefault();
+  const marco=b.closest(".pantalla");
+  marco.classList.add("viva");
+  marco.innerHTML=`<iframe src="${b.href}" title="${b.dataset.titulo}"></iframe>`;
+}));
+</script>
+</body>
+</html>
