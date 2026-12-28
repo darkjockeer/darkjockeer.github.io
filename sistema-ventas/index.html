@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="/sistema-ventas/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo del Sistema de Ventas e Inventario: registra ventas, controla stock y revisa reportes con datos inventados.">
+  <meta name="theme-color" content="#0B4037">
+  <title>Sistema de Ventas e Inventario</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B4037; }
+    #carga { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; color: #fff; font: 16px/1.4 system-ui, sans-serif; }
+    #carga img { width: 96px; height: 96px; }
+    #carga i { width: 160px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, #F0B44C, transparent) 0 0 / 60% 100% no-repeat rgba(255,255,255,.18); animation: pasa 1.2s linear infinite; }
+    @keyframes pasa { from { background-position: -150% 0; } to { background-position: 250% 0; } }
+    @media (prefers-reduced-motion: reduce) { #carga i { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="carga" role="status"><img src="favicon.png" alt=""><span>Abriendo el sistema de ventas</span><i></i></div>
+  <script>
+    addEventListener('flutter-first-frame', function () { document.getElementById('carga').remove(); });
+  </script>
+  <script src="flutter_bootstrap.js?v=0fe48198" async></script>
+</body>
+</html>
