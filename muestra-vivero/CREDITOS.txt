@@ -8,6 +8,25 @@ Fotografías: Unsplash (unsplash.com/license), uso comercial permitido.
   ají rojo: photo-1761669411746-8f401c29e9a6
   romero: photo-1594313016519-640ed47407ea
   tomate cherry: photo-1758552219061-5148ccb5bc5d
+  sansevieria: photo-1687552212914-03a30c82053c
+  zamioculca: photo-1570641798336-7696b1de5827
+  espatifilo: photo-1616690248297-1ec539dd910f
+  calathea: photo-1602879952653-a3830f12a7cb
+  ficus: photo-1721908406342-b216fb7a0d0f
+  orquidea: photo-1617655583693-685b47271164
+  helecho: photo-1642434216998-f1b6cf229943
+  pilea: photo-1783727934578-f9fc51334757
+  cactus: photo-1519336056116-bc0f1771dec8
+  albahaca: photo-1500420254515-0faefa2dac99
+  frutilla: photo-1757658362374-00c81b784833
+  buganvilia: photo-1687936682320-93480a2a69bf
+  limonero: photo-1432457990754-c8b5f21448de
+  hortensia: photo-1717942110740-80424da8eccc
+  alstroemeria: photo-1774084068693-8d22c63ab976
+  fucsia: photo-1710815223725-ec2824787462
+  macetero de greda: photo-1620293106076-ad27d651efe3
+  regadera: photo-1661881608524-0dd682edcb0b
+  tierra: photo-1642952273588-ed6fa28870ac
 
 Tipografías Young Serif y Figtree, licencia SIL OFL 1.1. Textos completos a continuación.
 

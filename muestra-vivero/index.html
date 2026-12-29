@@ -31,7 +31,7 @@ a{color:inherit}
 .portada{position:relative;height:clamp(560px,calc(100svh - 2.3rem),900px);overflow:hidden;isolation:isolate;background:#dfe7e6}
 .portada picture{position:absolute;inset:0;z-index:-2}
 .portada img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:filter .9s}
-.portada::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 52% at 50% 40%,rgb(236 243 242/.93) 0 42%,rgb(236 243 242/0) 100%);transition:opacity .7s}
+.portada::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 60% at 50% 44%,rgb(236 243 242/.95) 0 46%,rgb(236 243 242/0) 100%);transition:opacity .7s}
 .portada[data-luz="Poca luz"]::before{opacity:0}
 .portada[data-luz="Sol directo"] img{filter:brightness(1.1) saturate(1.12)}
 .portada[data-luz="Poca luz"] img{filter:brightness(.36) saturate(.85)}
@@ -39,32 +39,71 @@ a{color:inherit}
 .marca{font:400 1.4rem Young,serif;text-decoration:none;background:var(--papel);padding:.5rem .95rem;border-radius:4px}
 .barra button{background:var(--papel);padding:.62rem 1.1rem;border-radius:4px;font-weight:600}
 .barra button:hover{background:var(--vidrio)}
-.titular{width:min(39rem,100% - 2*var(--lado));margin:clamp(1.6rem,8svh,5.6rem) auto 0;text-align:center;transition:color .7s}
-h1{font-size:clamp(2.7rem,5.6vw,4.9rem);line-height:1}
-.titular>p{margin:1.2rem auto 0;font-size:1.16rem;font-weight:500;max-width:27rem}
+.titular{width:min(46rem,100% - 2*var(--lado));margin:clamp(1rem,6svh,4.4rem) auto 0;text-align:center;transition:color .7s}
+h1{font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:1}
 .portada[data-luz="Poca luz"] .titular{color:#fff}
-.luces{display:inline-flex;margin-top:1.6rem;padding:5px;gap:3px;background:var(--papel);border-radius:6px;color:var(--bosque);box-shadow:0 14px 40px rgb(23 40 28/.22)}
-.luces button{display:flex;align-items:center;gap:.55rem;padding:.7rem 1.15rem;border-radius:4px;font-weight:600;white-space:nowrap;transition:background .2s}
-.luces button:not([aria-pressed=true]):hover{background:var(--vidrio)}.luces [aria-pressed=true]{background:var(--bosque);color:#fff}
-.luces svg{width:1.15rem;height:1.15rem;flex:none}
+.frase{margin:clamp(1.4rem,3.4svh,2.3rem) auto 0;font:400 clamp(1.4rem,2.35vw,2.05rem)/1.62 Young,serif;letter-spacing:-.01em;text-wrap:balance}
+.pal{position:relative;display:inline-block;line-height:1.16;padding:0 1.05em 0 .05em;border-bottom:3px solid var(--helecho);color:var(--helecho);transition:color .2s,border-color .2s}
+.pal::after{content:"";position:absolute;right:.22em;top:.52em;width:.36em;height:.36em;border:solid currentColor;border-width:0 .1em .1em 0;rotate:45deg}
+.pal select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:500 1rem Figtree,sans-serif;color:var(--bosque)}
+.junta{white-space:nowrap}.pal:hover{border-color:currentColor;color:var(--bosque)}.pal:focus-within{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.portada[data-luz="Poca luz"] .pal{color:var(--brote);border-color:var(--brote)}
+.frase+div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem 1.6rem;margin-top:1.5rem}
+.frase+div .boton{min-height:3.4rem;padding-inline:2rem;font-size:1.1rem}.portada[data-luz="Poca luz"] .boton{background:var(--brote);color:var(--bosque)}
+.masc{display:inline-flex;align-items:center;gap:.65rem;font-weight:600;cursor:pointer}
+.masc input{appearance:none;width:1.45rem;height:1.45rem;border:2px solid currentColor;border-radius:4px;display:grid;place-items:center;cursor:pointer;margin:0;flex:none;background:rgb(255 255 255/.35)}
+.masc input::after{content:"";width:.42rem;height:.78rem;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg;margin-top:-.2rem;opacity:0}.masc input:checked{background:var(--helecho);border-color:var(--helecho)}.masc input:checked::after{opacity:1}
 
-.tienda{padding:clamp(3.4rem,7vw,6rem) var(--lado)}
-.cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem}
-.cabeza p{color:var(--gris)}
-.cabeza button{font-weight:600;text-decoration:underline;text-underline-offset:.3em;padding:.4rem 0}
-.catalogo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(2.2rem,4vw,3.6rem) clamp(1rem,2vw,1.9rem);list-style:none;padding:0;margin-top:2.4rem}
-.foto{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--vidrio)}
+.mes{background:var(--bosque);color:#fff;display:grid;grid-template-columns:minmax(16rem,1fr) 2.5fr;gap:2rem clamp(2rem,5vw,5rem);align-items:end;padding:clamp(2.6rem,5vw,4.4rem) var(--lado)}
+.mes h2{font-size:clamp(2.2rem,3.7vw,3.3rem)}.mes h2 span{display:block;color:var(--brote);white-space:nowrap}
+.mes>div>p{margin-top:1.1rem;color:#C5D0C6;max-width:24rem}
+.mes ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.mes li button{display:block;width:100%;text-align:left;color:#fff}.mes li .foto{aspect-ratio:1/1.12}.mes li b{display:block;font:400 1.28rem Young,serif;margin-top:.75rem}.mes li span{color:#C5D0C6}
+.mes :focus-visible,.como :focus-visible{outline-color:var(--brote)}
+
+.tienda{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:0 clamp(2rem,4vw,4rem);padding:clamp(3.2rem,6vw,5.4rem) var(--lado);scroll-margin-top:0}
+.cabeza{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2.2rem}
+.cabeza h2{max-width:21ch}
+.cabeza label{color:var(--gris)}.cabeza select{border:0;background:none;font-weight:600;padding:.5rem .2rem;cursor:pointer}
+.lado{align-self:start;position:sticky;top:1.2rem;max-height:calc(100dvh - 2.4rem);overflow:auto;scrollbar-width:none;padding:3px}
+.buscar{display:block;position:relative;margin-bottom:1.5rem}.buscar input{width:100%;height:2.9rem;border:1px solid #A9B7AE;border-radius:4px;padding:0 .9rem 0 2.6rem;background:#fff}.buscar svg{position:absolute;left:.85rem;top:.9rem;width:1.1rem;height:1.1rem;color:var(--gris)}
+.grupo{border:0;padding:0;margin:0 0 1.35rem;min-width:0}.grupo legend{font:400 1.18rem Young,serif;padding:0;margin-bottom:.35rem}
+.grupo button{display:flex;align-items:center;gap:.7rem;width:calc(100% + 1.1rem);margin-inline:-.55rem;padding:.42rem .55rem;border-radius:4px;text-align:left;line-height:1.3;transition:background .15s}
+.grupo button svg{width:1.2rem;height:1.2rem;flex:none;color:var(--helecho)}.grupo button em{margin-left:auto;font-style:normal;color:var(--gris);font-variant-numeric:tabular-nums}
+.grupo button:hover{background:var(--vidrio)}.grupo button[aria-pressed=true]{background:var(--brote);font-weight:600}.grupo button[aria-pressed=true] :is(em,svg){color:var(--bosque)}
+.grupo button:disabled{color:#9AA79E;cursor:default;background:none}.grupo button:disabled :is(em,svg){color:inherit}
+.puestos{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}.puestos button{display:inline-flex;align-items:center;gap:.6rem;padding:.42rem .5rem .42rem .85rem;border-radius:4px;background:var(--vidrio);font-weight:600}.puestos button:hover{background:var(--linea)}.puestos button::after{content:"×";font-size:1.3rem;line-height:1}.puestos button:last-child{background:none;text-decoration:underline;text-underline-offset:.3em}.puestos button:last-child::after{content:none}
+.abre-filtros{display:none}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15.5rem,100%),1fr));gap:clamp(2rem,3.2vw,3rem) clamp(1rem,1.8vw,1.7rem);list-style:none;padding:0}
+.foto{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--vidrio)}
 .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.catalogo li:hover img{transform:scale(1.035)}
-.nombre{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin-top:1.05rem}
-.nombre h3{font-size:1.42rem}.nombre strong{font-weight:600;font-variant-numeric:tabular-nums}
-.catalogo .luz{font-weight:600;color:var(--helecho);font-size:.96rem;margin-top:.3rem}
-.catalogo .dato{color:var(--gris);margin-top:.15rem;min-height:3.1em}
-.accion{margin-top:.8rem;height:2.9rem}
-.agregar{width:100%;height:100%;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--bosque);font-weight:600;transition:background .2s,color .2s}
-.agregar:hover{background:var(--bosque);color:#fff}
-.paso{display:grid;grid-template-columns:3rem 1fr 3rem;height:100%;align-items:center;text-align:center;border-radius:4px;background:var(--bosque);color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
-.paso em{font-style:normal}.paso button{height:100%;font-size:1.35rem;line-height:1}.paso button:hover{background:rgb(255 255 255/.12)}.paso :focus-visible{outline-color:var(--brote);outline-offset:-3px}
+.abre:hover img,.catalogo li:hover img{transform:scale(1.035)}
+.catalogo li{position:relative}.abre{display:block;width:100%;text-align:left;padding:0}
+.nombre{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin-top:.95rem}
+.nombre h3{font-size:1.42rem}.nombre strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.datos-c{display:flex;flex-wrap:wrap;gap:.15rem 1.1rem;margin-top:.4rem;color:var(--gris);font-size:.98rem}.datos-c span{display:inline-flex;align-items:center;gap:.42rem}.datos-c svg{width:1.05rem;height:1.05rem;color:var(--helecho);flex:none}
+.pone{position:absolute;right:.7rem;top:.7rem;z-index:1}
+.pone>button{width:3rem;height:3rem;border-radius:50%;background:#fff;font-size:1.65rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 16px rgb(23 40 28/.25);transition:background .2s,color .2s}.pone>button:hover{background:var(--helecho);color:#fff}
+.pone>.lleva{width:auto;min-width:3rem;padding:0 .95rem;border-radius:1.5rem;background:var(--brote);font:600 1.02rem Figtree,sans-serif}.pone>.lleva:hover{background:var(--bosque)}
+.mas{margin:clamp(2rem,4vw,3rem) auto 0;display:flex}
+.nada{grid-column:1/-1;max-width:34rem}.nada h3{font-size:1.7rem;margin-bottom:.5rem}.nada p{color:var(--gris)}.nada .boton{margin-top:1.2rem}
+::view-transition{pointer-events:none}::view-transition-group(*){animation-duration:.38s}
+
+.junto{background:var(--vidrio);padding:clamp(3rem,6vw,5rem) var(--lado);display:grid;grid-template-columns:minmax(15rem,1fr) 2.4fr;gap:2rem clamp(2rem,5vw,5rem)}
+.junto>div p{color:var(--gris);margin-top:1rem;max-width:23rem}.junto ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.8rem)}.junto li{position:relative}.junto .foto{aspect-ratio:1}.junto .foto img{object-position:50% 78%}
+
+#ficha{margin:auto;width:min(68rem,calc(100% - 2rem));max-width:none;max-height:calc(100dvh - 2rem);border-radius:8px;overflow:auto}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.ficha .foto{border-radius:0;aspect-ratio:auto;min-height:100%}.ficha .foto img{position:absolute;inset:0}
+.ficha-d{padding:clamp(1.3rem,2.6vw,2.3rem)}.ficha-d .tope{align-items:start;margin:0}.ficha-d h2{font-size:clamp(2rem,3.4vw,2.9rem)}
+.ficha-d>p{color:var(--gris);margin:.5rem 0 1.2rem;max-width:34rem}
+.hechos{display:grid;grid-template-columns:1fr 1fr;gap:.95rem 1.4rem;margin:0 0 1.4rem;padding:1.1rem 0;border-block:1px solid var(--linea)}.hechos div{display:grid;align-content:start;grid-template-columns:1.5rem 1fr;gap:0 .7rem}.hechos svg{width:1.4rem;height:1.4rem;color:var(--helecho);grid-row:span 2;margin-top:.12rem}.hechos dt{font-weight:600}.hechos dd{margin:0;grid-column:2;color:var(--gris);line-height:1.35}
+.elige{border:0;padding:0;margin:0 0 1.25rem;min-width:0}.elige legend{font-weight:600;padding:0;margin-bottom:.55rem}
+.elige>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.55rem}
+.elige button{display:grid;justify-items:center;align-content:end;gap:.05rem;padding:.65rem .3rem .6rem;border-radius:5px;box-shadow:inset 0 0 0 1px #B9C6BD;line-height:1.3;font-size:.98rem;transition:box-shadow .15s,background .15s}.elige button span{color:var(--gris)}
+.elige button:hover{box-shadow:inset 0 0 0 1px var(--bosque)}.elige button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--bosque);background:#F4F8E6}.elige svg{display:block;margin-bottom:.35rem}
+.fin{display:flex;position:sticky;bottom:0;background:#fff;padding:.7rem 0 1rem;margin-bottom:-1rem}.fin .boton{flex:1;min-height:3.4rem}
+.ficha-d .masc{margin-bottom:1.3rem;font-weight:400}.ficha-d .masc input:not(:checked){background:#fff}
 
 .como{background:var(--bosque);color:#fff;padding:clamp(3.4rem,7vw,6rem) var(--lado)}
 .como ol{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(1.5rem,4vw,4rem);padding:0;margin-top:2.6rem;list-style:none;counter-reset:p}
@@ -96,14 +135,22 @@ dialog{border:0;padding:0;color:var(--bosque);background:var(--papel)}dialog::ba
 .hilo{background:#EAE4DA;padding:1.4rem 1.1rem}.globo{background:#D9FBCF;color:#111B14;border-radius:9px 2px 9px 9px;padding:.7rem .95rem;white-space:pre-line;margin-left:1.6rem;box-shadow:0 1px 1px rgb(0 0 0/.12)}
 .pie{padding:1.3rem 1.2rem 1.4rem}.pie p{margin-bottom:1rem;color:var(--gris)}
 
-@media(max-width:1080px){.catalogo{grid-template-columns:repeat(3,minmax(0,1fr))}.visita{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){
- .catalogo{grid-template-columns:1fr 1fr}.nombre{display:block}.nombre h3{font-size:1.22rem}.nombre strong{display:block;margin-top:.2rem}.catalogo .dato{font-size:.96rem;min-height:4.6em}
- .portada{height:clamp(560px,calc(100svh - 3.6rem),760px)}.paso em{display:none}.portada::before{background:linear-gradient(rgb(236 243 242/.55),rgb(236 243 242/.9) 18% 48%,rgb(236 243 242/0) 74%)}.portada img{object-position:50% 100%}.titular{margin-top:1.6rem}
- .luces{display:grid;width:100%;max-width:19rem;margin-inline:auto}.luces button{justify-content:flex-start}
- .como ol,.visita{grid-template-columns:1fr}.barra{padding-block:1rem}
+@media(max-width:1080px){.visita{grid-template-columns:1fr 1fr}.mes,.junto{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .tienda{grid-template-columns:minmax(0,1fr)}.lado{display:none}.abre-filtros{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;border-radius:4px;padding:.7rem 1.1rem;background:var(--bosque);color:#fff}.abre-filtros svg{width:1.15rem;height:1.15rem}
+ .cabeza{margin-bottom:1.4rem}.mando{position:sticky;top:0;z-index:4;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--papel);padding:.7rem 0;margin-bottom:.8rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:901px){.mando{display:contents}}
+@media(max-width:760px){
+ .portada{height:auto;min-height:max(620px,calc(100svh - 3.6rem));padding-bottom:11rem}.portada::before{background:linear-gradient(rgb(236 243 242/.6),rgb(236 243 242/.94) 14% 62%,rgb(236 243 242/0) 88%)}.portada img{object-position:50% 100%}.titular{margin-top:1rem}.frase{font-size:1.5rem}
+ .catalogo{grid-template-columns:1fr 1fr}.nombre{display:block}.nombre h3{font-size:1.2rem}.nombre strong{display:block;margin-top:.15rem}.datos-c{font-size:.93rem;display:block}.datos-c span{display:flex}
+ .mes ul{grid-template-columns:1fr 1fr}.junto ul{grid-template-columns:1fr;gap:1rem}.junto .abre{display:grid;grid-template-columns:6.5rem 1fr;gap:1.1rem;align-items:center}.junto .nombre{margin:0}.junto .pone{right:0;top:calc(50% - 1.5rem)}
+ .como ol,.visita{grid-template-columns:1fr}.barra{padding-block:1rem}
+ #ficha{width:100%;margin:auto 0 0;max-height:94dvh;border-radius:12px 12px 0 0}.ficha{grid-template-columns:1fr}.ficha .foto{min-height:0;aspect-ratio:5/4}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::view-transition-group(*){transition:none!important;animation:none!important}}
+#filtros{margin:0;width:min(23rem,100%);height:100dvh;max-height:none}#filtros>div{padding:1.4rem 1.3rem 6rem}#filtros>.boton{position:fixed;left:1.3rem;bottom:1.1rem;width:min(20.4rem,calc(100% - 2.6rem));min-height:3.3rem}
+.lineas small::first-letter{text-transform:uppercase}.lineas small{display:block;color:var(--gris);font-size:.93rem;line-height:1.35}
 </style>
 </head>
 <body>
@@ -113,26 +160,31 @@ dialog{border:0;padding:0;color:var(--bosque);background:var(--papel)}dialog::ba
   <div class="barra"><a class="marca" href="#portada">Vivero El Maitén</a><button type="button" data-abrir>Tu pedido<span id="cuenta"></span></button></div>
   <div class="titular">
     <h1>Plantas que sí sobreviven en tu casa</h1>
-    <p>¿Cuánta luz le llega al lugar donde la vas a poner?</p>
-    <div class="luces" id="luces" role="group" aria-label="Luz del lugar">
-      <button type="button" data-l="Sol directo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>Sol directo</button>
-      <button type="button" data-l="Luz de ventana" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3h16v18H4zM12 3v18M4 12h16"/></svg>Luz de ventana</button>
-      <button type="button" data-l="Poca luz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>Poca luz</button>
-    </div>
+    <p class="frase">Busco una planta para <span class="junta"><span class="pal"><span></span><select data-f="donde" aria-label="Lugar"></select></span>,</span> con <span class="junta"><span class="pal"><span></span><select data-f="luz" aria-label="Luz"></select></span>,</span> que se riegue <span class="junta"><span class="pal"><span></span><select data-f="riego" aria-label="Riego"></select></span>.</span></p>
+    <div><label class="masc"><input type="checkbox" id="masc">En mi casa hay perro o gato</label><a class="boton" href="#plantas" id="ver"></a></div>
   </div>
 </header>
 
+<section class="mes" aria-labelledby="t-mes"><div><h2 id="t-mes"></h2><p id="consejo"></p></div><ul id="del-mes"></ul></section>
+
 <main class="tienda" id="plantas">
-  <div class="cabeza"><h2 id="titulo"></h2><button type="button" data-l="Todas" id="todas" hidden>Ver todas las plantas</button></div>
-  <ul class="catalogo" id="catalogo"></ul>
+  <div class="cabeza"><h2 id="titulo" aria-live="polite"></h2></div>
+  <div class="mando"><button class="abre-filtros" type="button" data-filtros><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg><span id="n-filtros"></span></button></div>
+  <aside class="lado" aria-label="Filtros"><label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="Busca por nombre" aria-label="Busca por nombre" id="busca"></label><div data-grupos></div></aside>
+  <div><div class="puestos" id="puestos"></div><ul class="catalogo" id="catalogo"></ul><button class="boton mas" type="button" id="mas"></button></div>
 </main>
 
+<section class="junto"><div><h2>Para que lleguen listas</h2><p>También puedes elegir el macetero al abrir cada planta, y te la entregamos trasplantada.</p></div><ul id="accesorios"></ul></section>
+
 <section class="como"><h2>Pides hoy, sin crear una cuenta</h2>
-  <ol><li><h3>Eliges tus plantas</h3><p>Cada una indica la luz que necesita y cómo cuidarla.</p></li><li><h3>Envías el pedido por WhatsApp</h3><p>El mensaje se escribe solo, con las cantidades y el total.</p></li><li><h3>La retiras o te llega</h3><p>Coordinas el pago y la entrega directamente con el vivero.</p></li></ol></section>
+  <ol><li><h3>Eliges tus plantas</h3><p>Con el tamaño que quieras y, si te falta, con macetero.</p></li><li><h3>Envías el pedido por WhatsApp</h3><p>El mensaje se escribe solo, con las cantidades y el total.</p></li><li><h3>La retiras o te llega</h3><p>Coordinas el pago y la entrega directamente con el vivero.</p></li></ol></section>
 
 <footer class="visita"><h2>Ven a verlas al vivero</h2><div><h3>Horario</h3><p>Martes a domingo, de 9:30 a 18:30</p></div><div><h3>Dirección</h3><p>Camino de ejemplo 123, Paine</p></div><div><h3>Despacho</h3><p>Miércoles y sábado, dentro de la comuna</p></div></footer>
 
 <div class="resumen" id="resumen" hidden><span><span id="r-cant"></span> <strong id="r-total"></strong></span><button class="boton" type="button" data-abrir>Ver pedido</button></div>
+
+<dialog id="ficha" aria-labelledby="f-nombre"></dialog>
+<dialog id="filtros" aria-label="Filtros"><div><div class="tope"><h2>Filtros</h2><button type="button" data-cerrar>Cerrar</button></div><div data-grupos></div></div><button class="boton" type="button" data-cerrar id="ver2"></button></dialog>
 
 <dialog id="panel" aria-labelledby="t-pedido"><form id="form">
   <div class="tope"><h2 id="t-pedido">Tu pedido</h2><button type="button" data-cerrar>Cerrar</button></div>
@@ -149,41 +201,154 @@ dialog{border:0;padding:0;color:var(--bosque);background:var(--papel)}dialog::ba
   <div class="pie"><p>En un sitio real, al enviar se abre WhatsApp con este mensaje ya escrito.</p><button class="boton" type="button" data-cerrar>Seguir mirando</button></div></dialog>
 
 <script>
+// d: dónde va, l: luz, r: riego, m: mascotas (1 segura, 0 no, 2 sin dato), a: alto que alcanza, s: precio según tamaño
 const P=[
- {id:1,n:"Monstera",f:"monstera",l:"Luz de ventana",p:14990,t:"Crece rápido y pide poco espacio al principio."},
- {id:2,n:"Suculenta",f:"suculenta",l:"Sol directo",p:2490,t:"Riega solo cuando la tierra esté bien seca."},
- {id:3,n:"Potus",f:"potus",l:"Poca luz",p:5990,t:"Ideal si es tu primera planta."},
- {id:4,n:"Lavanda",f:"lavanda",l:"Sol directo",p:3990,t:"Riego una vez por semana. Atrae abejas."},
- {id:5,n:"Gomero",f:"gomero",l:"Luz de ventana",p:12990,t:"Límpiale las hojas una vez al mes."},
- {id:6,n:"Ají rojo",f:"aji",l:"Sol directo",p:2990,t:"Da ají desde mediados de verano."},
- {id:7,n:"Romero",f:"romero",l:"Sol directo",p:3490,t:"Aguanta bien el calor y la sequía."},
- {id:8,n:"Tomate cherry",f:"tomate",l:"Sol directo",p:2990,t:"Necesita un tutor y riego parejo."}
+ {f:"monstera",n:"Monstera",d:"i",l:1,r:1,m:0,a:"2 metros",s:[14990,24990,39990],t:"Crece rápido y llena un rincón sola. Las hojas nuevas salen enteras y se abren con el tiempo."},
+ {f:"sansevieria",n:"Lengua de suegra",d:"i",l:0,r:0,m:0,a:"80 centímetros",s:[7990,14990,24990],t:"Aguanta la poca luz y que te olvides de ella varias semanas."},
+ {f:"lavanda",n:"Lavanda",d:"p",l:2,r:1,m:0,a:"60 centímetros",s:[3990,7990],t:"Perfuma el patio y atrae abejas. Pódala después de cada floración."},
+ {f:"orquidea",n:"Orquídea",d:"i",l:1,r:1,m:1,a:"60 centímetros",s:[15990],t:"Sus flores duran entre dos y tres meses. Riégala poco y deja que escurra bien."},
+ {f:"tomate",n:"Tomate cherry",d:"h",l:2,r:2,m:0,a:"1,8 metros",s:[2990],t:"Necesita un tutor y riego parejo para que los tomates no se partan."},
+ {f:"potus",n:"Potus",d:"i",l:0,r:1,m:0,a:"ramas de 2 metros",s:[5990,10990],t:"Ideal si es tu primera planta. Se deja colgar o trepar."},
+ {f:"buganvilia",n:"Buganvilia",d:"p",l:2,r:1,m:2,a:"5 metros",s:[9990,18990,32990],t:"Cubre un muro en pocas temporadas. Tiene espinas y no tolera las heladas fuertes."},
+ {f:"calathea",n:"Calathea",d:"i",l:0,r:2,m:1,a:"50 centímetros",s:[11990,18990],t:"Mueve las hojas entre el día y la noche. Le gusta la humedad y no el sol directo."},
+ {f:"limonero",n:"Limonero",d:"ph",l:2,r:1,m:0,a:"3 metros",s:[16990,29990],t:"Da limones varios meses al año. También vive en un macetero grande."},
+ {f:"suculenta",n:"Suculenta",d:"p",l:2,r:0,m:1,a:"15 centímetros",s:[2490,4490],t:"Riega solo cuando la tierra esté bien seca. En la ventana con más sol también anda bien."},
+ {f:"ficus",n:"Ficus pandurata",d:"i",l:1,r:1,m:0,a:"2,5 metros",s:[19990,34990,59990],t:"La planta grande del living. Elige un lugar luminoso y no la cambies de sitio."},
+ {f:"albahaca",n:"Albahaca",d:"h",l:2,r:2,m:1,a:"40 centímetros",s:[1990],t:"Corta siempre las puntas y sacarás hojas todo el verano."},
+ {f:"hortensia",n:"Hortensia",d:"p",l:1,r:2,m:0,a:"1,5 metros",s:[8990,15990],t:"Quiere sol suave en la mañana, sombra en la tarde y tierra húmeda."},
+ {f:"zamioculca",n:"Zamioculca",d:"i",l:0,r:0,m:0,a:"80 centímetros",s:[9990,17990,29990],t:"Guarda agua en sus raíces. La planta para quien viaja mucho."},
+ {f:"aji",n:"Ají rojo",d:"h",l:2,r:2,m:0,a:"60 centímetros",s:[2990],t:"Da ají desde mediados de verano. Crece bien en macetero."},
+ {f:"helecho",n:"Helecho Boston",d:"i",l:1,r:2,m:1,a:"70 centímetros",s:[8990,14990],t:"Se luce colgando. Mantén la tierra húmeda y aléjalo de la estufa."},
+ {f:"alstroemeria",n:"Alstroemeria",d:"p",l:2,r:1,m:0,a:"80 centímetros",s:[4990],t:"Muchas de sus especies son chilenas. Vuelve a brotar cada año."},
+ {f:"pilea",n:"Pilea",d:"i",l:1,r:1,m:1,a:"30 centímetros",s:[6990,10990],t:"Echa hijitos que puedes separar y regalar. Gírala cada semana."},
+ {f:"romero",n:"Romero",d:"ph",l:2,r:0,m:1,a:"1,2 metros",s:[3490,6990],t:"Aguanta bien el calor y la sequía, y lo usas en la cocina."},
+ {f:"gomero",n:"Gomero",d:"i",l:1,r:1,m:0,a:"2 metros",s:[12990,22990,36990],t:"Límpiale las hojas una vez al mes para que brillen."},
+ {f:"frutilla",n:"Frutilla",d:"h",l:2,r:2,m:1,a:"25 centímetros",s:[1990],t:"Buena para macetas colgantes. Tápala con malla si hay pájaros."},
+ {f:"espatifilo",n:"Lirio de la paz",d:"i",l:0,r:1,m:0,a:"60 centímetros",s:[8990,15990],t:"Florece con poca luz y avisa cuando tiene sed: se cae y se levanta sola."},
+ {f:"cactus",n:"Cactus",d:"p",l:2,r:0,m:2,a:"40 centímetros",s:[3990,8990],t:"Sol, tierra arenosa y casi nada de agua en invierno."},
+ {f:"fucsia",n:"Fucsia",d:"p",l:1,r:2,m:2,a:"1 metro",s:[5990],t:"Flores colgantes que visitan los picaflores. Prefiere la sombra fresca."},
+ {f:"greda",n:"Macetero de greda",acc:1,s:[2990,5490,8990],t:"Deja respirar la raíz y evita el exceso de agua. Incluye plato."},
+ {f:"tierra",n:"Tierra de hoja",acc:1,s:[2490],t:"Saco de 5 litros, alcanza para un macetero mediano."},
+ {f:"regadera",n:"Regadera",acc:1,s:[7990],t:"De 1,5 litros, con pico largo para no mojar las hojas."}
 ];
-const TITULOS={"Todas":"Todas las plantas","Sol directo":"Felices a pleno sol","Luz de ventana":"Para cerca de una ventana","Poca luz":"Para rincones con poca luz"};
-const $=i=>document.getElementById(i),clp=n=>"$"+n.toLocaleString("es-CL");
-let luz="Todas",carro={};
-const accion=p=>carro[p.id]?`<div class="paso"><button type="button" data-m="${p.id}" aria-label="Quitar una ${p.n}">−</button><span>${carro[p.id]}<em> en tu pedido</em></span><button type="button" data-a="${p.id}" aria-label="Sumar una ${p.n}">+</button></div>`:`<button class="agregar" type="button" data-a="${p.id}" aria-label="Agregar ${p.n}">Agregar</button>`;
-function catalogo(){
-  $("titulo").textContent=TITULOS[luz];$("todas").hidden=luz==="Todas";$("portada").dataset.luz=luz;
-  document.querySelectorAll("#luces button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===luz));
-  $("catalogo").innerHTML=P.filter(p=>luz==="Todas"||p.l===luz).map(p=>`<li><div class="foto"><img src="img/${p.f}.webp" width="720" height="900" alt="${p.n}" loading="lazy"></div><div class="nombre"><h3>${p.n}</h3><strong>${clp(p.p)}</strong></div><p class="luz">${p.l}</p><p class="dato">${p.t}</p><div class="accion" id="a${p.id}">${accion(p)}</div></li>`).join("");
+const LUZ=["Poca luz","Media luz","Sol directo"],RIEGO=["Casi nunca","Una vez por semana","Varias veces por semana"],TAM=[["Chica",14],["Mediana",21],["Grande",30]];
+const MAC=[["Sin macetero"],["Greda","#B9694A",[2990,5490,8990]],["Blanco","#F3F1EC",[3990,6990,11990]],["Negro","#2B2F2D",[3990,6990,11990]]];
+// Qué conviene plantar cada mes en la zona central.
+const MES=[
+ ["enero",["albahaca","frutilla","suculenta","cactus"],"Planta al atardecer y riega temprano. El calor del mediodía maltrata las raíces nuevas."],
+ ["febrero",["frutilla","suculenta","cactus","potus"],"Protege lo recién plantado con sombra las dos primeras semanas."],
+ ["marzo",["frutilla","romero","lavanda","alstroemeria"],"Baja el calor y la tierra sigue tibia: es de los mejores meses para plantar afuera."],
+ ["abril",["lavanda","romero","alstroemeria","frutilla"],"Lo que plantes ahora echa raíces en invierno y parte fuerte en primavera."],
+ ["mayo",["romero","lavanda","alstroemeria","sansevieria"],"Quita las hojas caídas de los maceteros para que no junten hongos."],
+ ["junio",["sansevieria","zamioculca","potus","pilea"],"Con frío la tierra se seca lento. Riega la mitad que en verano."],
+ ["julio",["hortensia","zamioculca","espatifilo","orquidea"],"Aleja las plantas de interior de la estufa y del vidrio helado."],
+ ["agosto",["hortensia","romero","alstroemeria","monstera"],"Último mes para trasplantar antes de que empiecen los brotes."],
+ ["septiembre",["limonero","lavanda","hortensia","ficus"],"Parte la primavera: cambia la tierra y vuelve a abonar."],
+ ["octubre",["tomate","limonero","buganvilia","albahaca"],"Espera a que pasen las heladas para sacar tomates y ajíes al patio."],
+ ["noviembre",["tomate","aji","albahaca","buganvilia"],"Es el mes del huerto. Pon los tutores al plantar y no después."],
+ ["diciembre",["albahaca","aji","buganvilia","suculenta"],"Cubre la tierra con hojas o paja y regarás la mitad de las veces."]
+];
+const F={
+ donde:{t:"Dónde va",todo:"cualquier lugar",o:[["i","Living o pieza","el living o la pieza","casa"],["p","Patio o balcón","el patio o el balcón","patio"],["h","Huerto","el huerto","huerto"]],va:(p,v)=>p.d.includes(v)},
+ luz:{t:"Luz que recibe",todo:"cualquier luz",o:LUZ.map((n,i)=>[i,n,n.toLowerCase(),"luz"+i]),va:(p,v)=>p.l==v},
+ riego:{t:"Riego",todo:"cuando haga falta",o:RIEGO.map((n,i)=>[i,n,n.toLowerCase(),"riego"+i]),va:(p,v)=>p.r==v},
+ precio:{t:"Precio",o:[[0,"Hasta $5.000"],[1,"De $5.000 a $10.000"],[2,"Más de $10.000"]],va:(p,v)=>(p.s[0]<=5000?0:p.s[0]<=1e4?1:2)==v},
+ masc:{t:"Perros y gatos",o:[[1,"Segura para ellos","","pata"]],va:p=>p.m===1}
+};
+const trazo=(d,x="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${x}>${d}</svg>`;
+const gota=(x,y=0)=>`<path d="M${x} ${5+y}c2.6 3.4 3.9 5.6 3.9 7.7a3.9 3.9 0 0 1-7.8 0c0-2.1 1.3-4.3 3.9-7.7z"/>`;
+const I={
+ luz2:trazo('<circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/>'),
+ luz1:trazo('<path d="M4 3h16v18H4zM12 3v18M4 12h16"/>'),luz0:trazo('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'),
+ riego0:trazo(gota(12)),riego1:trazo(gota(7)+gota(17)),riego2:trazo(gota(5,-3)+gota(19,-3)+gota(12,4)),
+ casa:trazo('<path d="M4 11.5 12 4l8 7.5V20H4zM10 20v-5h4v5"/>'),patio:trazo('<path d="M6 13h12l-1.6 8H7.6zM12 13V8M12 8c0-3 2-5 5-5 0 3-2 5-5 5zM12 9.500C12 7 10 5.500 7 5.500c0 2.500 2 4 5 4z"/>'),huerto:trazo('<path d="M12 21C7.500 21 5 17.500 5 13.500 5 10 7.500 8.500 12 8.500s7 1.500 7 5c0 4-2.500 7.500-7 7.500zM12 8.500V5M12 8.500 8.500 6M12 8.500 15.500 6"/>'),
+ pata:trazo('<ellipse cx="7" cy="10" rx="1.700" ry="2.300"/><ellipse cx="17" cy="10" rx="1.700" ry="2.300"/><ellipse cx="10" cy="5.800" rx="1.600" ry="2.300"/><ellipse cx="14" cy="5.800" rx="1.600" ry="2.300"/><path d="M12 12.500c2.600 0 4.500 2.300 4.500 4.300 0 1.700-1.300 2.700-2.700 2.700-.8 0-1.200-.3-1.800-.3s-1 .3-1.800.3c-1.400 0-2.700-1-2.700-2.700 0-2 1.900-4.300 4.500-4.300z"/>'),
+ alto:trazo('<path d="M12 3v18M8.500 6.500 12 3l3.500 3.500M8.500 17.500 12 21l3.500-3.500"/>')
+};
+const $=i=>document.getElementById(i),clp=n=>"$"+n.toLocaleString("es-CL"),de=f=>P.find(p=>p.f===f),todas=P.filter(p=>!p.acc),simple=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const plural=n=>n===1?"1 planta":n+" plantas";
+let filtro={},busca="",tope=12,orden="vivero",carro=[],elegida;
+
+/* ---- filtros ---- */
+const pasan=(menos)=>todas.filter(p=>simple(p.n).includes(simple(busca.trim()))&&Object.entries(filtro).every(([k,v])=>k===menos||F[k].va(p,v)));
+function titulo(n){
+  if(!Object.keys(filtro).length&&!busca)return"Todas las plantas";if(!n)return"Las más parecidas";
+  const o=k=>filtro[k]==null?null:F[k].o.find(x=>x[0]==filtro[k])[2];
+  return plural(n)+(o("donde")?" para "+o("donde"):"")+(o("luz")?" con "+o("luz"):"");
 }
+const tarjeta=p=>`<li style="view-transition-name:p-${p.f}"><button class="abre" type="button" data-ficha="${p.f}"><div class="foto"><img src="img/${p.f}.webp" width="720" height="900" alt="" loading="lazy"></div><div class="nombre"><h3>${p.n}</h3><strong>${p.s[1]?"Desde ":""}${clp(p.s[0])}</strong></div>${p.acc?"":`<div class="datos-c"><span>${I["luz"+p.l]}${LUZ[p.l]}</span><span>${I["riego"+p.r]}${RIEGO[p.r]}</span></div>`}</button><div class="pone" data-pone="${p.f}"></div></li>`;
+// Si nada calza justo, suelta un filtro. El de perros y gatos no se suelta nunca.
+function parecidas(){
+  const k=["precio","riego","donde","luz"].find(k=>filtro[k]!=null&&pasan(k).length);
+  return k?`<li class="nada"><h3>Justo así no nos queda ninguna</h3><p>Estas cumplen todo lo demás. Solo cambia ${{precio:"el precio",riego:"el riego",donde:"el lugar",luz:"la luz"}[k]}.</p></li>`+pasan(k).map(tarjeta).join("")
+    :'<li class="nada"><h3>No encontramos esa planta</h3><p>Prueba con otro nombre o quita los filtros.</p><button class="boton" type="button" data-limpia>Ver todas las plantas</button></li>';
+}
+function pinta(){
+  const lista=pasan(),n=lista.length;
+  if(orden!=="vivero")lista.sort((a,b)=>orden==="menor"?a.s[0]-b.s[0]:b.s[0]-a.s[0]);
+  $("titulo").textContent=titulo(n);$("portada").dataset.luz=LUZ[filtro.luz]||"Todas";
+  $("ver").textContent=n?n===24?"Ver las 24 plantas":"Ver "+plural(n):"Ver las más parecidas";$("ver2").textContent="Ver "+plural(n);
+  const cuantos=Object.keys(filtro).length;$("n-filtros").textContent=cuantos?`Filtros (${cuantos})`:"Filtros";
+  $("masc").checked=!!filtro.masc;
+  document.querySelectorAll(".pal select").forEach(s=>{const k=s.dataset.f,v=filtro[k];s.innerHTML=`<option value="">${F[k].todo}</option>`+F[k].o.map(o=>`<option value="${o[0]}">${o[2]}</option>`).join("");s.value=v??"";s.previousSibling.textContent=v==null?F[k].todo:F[k].o.find(o=>o[0]==v)[2]});
+  const grupos=Object.entries(F).map(([k,g])=>{const base=pasan(k);return`<fieldset class="grupo"><legend>${g.t}</legend>${g.o.map(o=>{const c=base.filter(p=>g.va(p,o[0])).length,si=filtro[k]==o[0]&&filtro[k]!=null;return`<button type="button" data-k="${k}" data-v="${o[0]}" aria-pressed="${si}"${c||si?"":" disabled"}>${I[o[3]]||""}${o[1]}<em>${c}</em></button>`}).join("")}</fieldset>`}).join("");
+  document.querySelectorAll("[data-grupos]").forEach(e=>e.innerHTML=grupos);
+  $("puestos").innerHTML=cuantos?Object.entries(filtro).map(([k,v])=>`<button type="button" data-k="${k}" data-v="${v}" aria-label="Quitar filtro ${F[k].o.find(o=>o[0]==v)[1]}">${F[k].o.find(o=>o[0]==v)[1]}</button>`).join("")+'<button type="button" data-limpia>Quitar todos</button>':"";$("puestos").hidden=!cuantos;
+  const sobran=n-tope;$("mas").hidden=sobran<1;$("mas").textContent=`Mostrar ${plural(sobran)} más`;
+  $("catalogo").innerHTML=lista.slice(0,tope).map(tarjeta).join("")||parecidas();
+  marcas();
+}
+function cambia(fn){fn();document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&$("plantas").getBoundingClientRect().top<innerHeight?document.startViewTransition(pinta):pinta()}
+const pone=(k,v)=>cambia(()=>{if(v===""||v==null||filtro[k]==v&&filtro[k]!=null)delete filtro[k];else filtro[k]=+v||v==="0"||v===0?+v:v});
+
+/* ---- pedido ---- */
+const clave=i=>[i.f,i.t,i.m,i.h].join(),precio=i=>de(i.f).s[i.t]+(i.m?MAC[i.m][2][i.t]:0)+(i.h?2490:0);
+const detalle=i=>{const p=de(i.f);return[p.s[1]&&(p.acc?`${TAM[i.t][1]} cm`:`${TAM[i.t][0].toLowerCase()}, maceta de ${TAM[i.t][1]} cm`),i.m&&"macetero "+(i.m===1?"de greda":MAC[i.m][0].toLowerCase()),i.h&&"saco de tierra"].filter(Boolean).join(", ")};
+function agrega(i,q=1){const ya=carro.find(c=>clave(c)===clave(i));if(ya){ya.q+=q;if(ya.q<1)carro.splice(carro.indexOf(ya),1)}else carro.push({...i,q});pedido()}
+function marcas(){document.querySelectorAll("[data-pone]").forEach(e=>{const f=e.dataset.pone,q=carro.filter(c=>c.f===f).reduce((s,c)=>s+c.q,0),p=de(f);e.innerHTML=q?`<button class="lleva" type="button" data-abrir aria-label="Llevas ${q} de ${p.n}. Ver pedido">Llevas ${q}</button>`:`<button type="button" data-suma="${f}" aria-label="Agregar ${p.n}, ${clp(p.s[0])}">+</button>`})}
 function pedido(){
-  const l=P.filter(p=>carro[p.id]),n=l.reduce((s,p)=>s+carro[p.id],0),t=clp(l.reduce((s,p)=>s+p.p*carro[p.id],0));
-  P.forEach(p=>{const e=$("a"+p.id);if(e)e.innerHTML=accion(p)});
-  $("vacio").hidden=n>0;$("datos").hidden=$("resumen").hidden=!n;$("cuenta").textContent=n?` (${n})`:"";$("total").textContent=$("r-total").textContent=t;$("r-cant").textContent=n===1?"1 planta,":`${n} plantas,`;
-  $("lineas").innerHTML=l.map(p=>`<li><img src="img/${p.f}.webp" alt=""><div><b>${p.n}</b><div class="cant"><button type="button" data-m="${p.id}" aria-label="Quitar una ${p.n}">−</button>${carro[p.id]}<button type="button" data-a="${p.id}" aria-label="Sumar una ${p.n}">+</button></div></div><span>${clp(p.p*carro[p.id])}</span></li>`).join("");
+  const n=carro.reduce((s,c)=>s+c.q,0),t=clp(carro.reduce((s,c)=>s+precio(c)*c.q,0));marcas();
+  $("vacio").hidden=n>0;$("datos").hidden=$("resumen").hidden=!n;$("cuenta").textContent=n?` (${n})`:"";$("total").textContent=$("r-total").textContent=t;$("r-cant").textContent=n===1?"1 producto,":`${n} productos,`;
+  $("lineas").innerHTML=carro.map((c,i)=>{const p=de(c.f);return`<li><img src="img/${p.f}.webp" alt=""><div><b>${p.n}</b><small>${detalle(c)}</small><div class="cant"><button type="button" data-l="${i}" data-q="-1" aria-label="Quitar una ${p.n}">−</button>${c.q}<button type="button" data-l="${i}" data-q="1" aria-label="Sumar una ${p.n}">+</button></div></div><span>${clp(precio(c)*c.q)}</span></li>`}).join("");
 }
-document.addEventListener("click",e=>{
-  if(e.target.id==="panel")return $("panel").close();
-  const b=e.target.closest("button");if(!b)return;const{l,a,m}=b.dataset;
-  if(l){const enPortada=b.closest("#luces");luz=l===luz&&enPortada?"Todas":l;catalogo();if(enPortada&&luz!=="Todas")setTimeout(()=>$("plantas").scrollIntoView(),650)}
-  if(a||m){const id=a||m,donde=b.closest("dialog")?"#lineas":"#a"+id;if(a)carro[a]=(carro[a]||0)+1;else if(--carro[m]<1)delete carro[m];pedido();(document.querySelector(`${donde} [data-${a?"a":"m"}="${id}"]`)||document.querySelector(`${donde} button`)||$("t-pedido")).focus({preventScroll:true})}
-  if("abrir"in b.dataset)$("panel").showModal();
-  if("cerrar"in b.dataset)b.closest("dialog").close();
+
+/* ---- ficha ---- */
+const maceta=(alto,color)=>`<svg width="${alto*1.1}" height="${alto}" viewBox="0 0 44 40" aria-hidden="true"><path d="M2 1h40v9h-3l-4 29H9L5 10H2z" fill="${color}" stroke="#17281C" stroke-opacity=".28" stroke-width="1.4"/><path d="M5 10h34" stroke="#17281C" stroke-opacity=".22" stroke-width="1.4"/></svg>`;
+function ficha(){
+  const p=de(elegida.f),e=elegida,op=(k,v,html)=>`<button type="button" data-e="${k}" data-v="${v}" aria-pressed="${e[k]===v}">${html}</button>`;
+  const h=(i,t,d)=>`<div>${I[i]}<dt>${t}</dt><dd>${d}</dd></div>`;
+  $("ficha").innerHTML=`<div class="ficha"><div class="foto"><img src="img/${p.f}.webp" alt="${p.n}"></div><div class="ficha-d"><div class="tope"><h2 id="f-nombre">${p.n}</h2><button type="button" data-cerrar>Cerrar</button></div><p>${p.t}</p>
+${p.acc?"":`<dl class="hechos">${h("luz"+p.l,LUZ[p.l],["Lejos de la ventana","Cerca de una ventana o a media sombra","Seis horas de sol o más"][p.l])}${h("riego"+p.r,"Riego",["Cuando la tierra esté seca del todo","Una vez por semana","Dos o tres veces por semana"][p.r])}${h("alto","Crece hasta",p.a)}${h("pata","Perros y gatos",["Mejor fuera de su alcance","Segura para ellos","Consúltanos antes de llevarla"][p.m])}</dl>`}
+${p.s[1]?`<fieldset class="elige"><legend>Tamaño</legend><div>${p.s.map((v,i)=>op("t",i,maceta([20,28,37][i],p.acc?"#B9694A":"#8A958D")+`<b>${p.acc?TAM[i][1]+" cm":TAM[i][0]}</b><span>${clp(v)}</span>`)).join("")}</div></fieldset>`:""}
+${p.acc?"":`<fieldset class="elige"><legend>Macetero</legend><div>${MAC.map((m,i)=>op("m",i,(i?maceta(27,m[1]):"")+`<b>${m[0]}</b><span>${i?"+"+clp(m[2][e.t]):"En su maceta"}</span>`)).join("")}</div></fieldset><label class="masc"><input type="checkbox" data-tierra ${e.h?"checked":""}>Sumar un saco de tierra de hoja por ${clp(2490)}</label>`}
+<div class="fin"><button class="boton" type="button" data-listo>Agregar por ${clp(precio(e))}</button></div></div></div>`;
+}
+
+document.addEventListener("click",ev=>{
+  if(ev.target.matches("dialog"))return ev.target.close();
+  const b=ev.target.closest("button,a#ver");if(!b)return;const d=b.dataset;
+  if(d.k){const en=b.closest("dialog,aside,.puestos");pone(d.k,d.v);if(!en.matches(".puestos"))en.querySelector(`[data-k="${d.k}"][data-v="${d.v}"]`)?.focus({preventScroll:true})}
+  if(b.id==="mas"){const n=tope;cambia(()=>tope=99);setTimeout(()=>document.querySelectorAll("#catalogo .abre")[n]?.focus({preventScroll:true}),60)}
+  if("limpia"in d)cambia(()=>{filtro={};busca=$("busca").value=""});
+  if(d.ficha){elegida={f:d.ficha,t:0,m:0,h:0};ficha();$("ficha").showModal();$("ficha").scrollTop=0}
+  if(d.e){elegida[d.e]=+d.v;ficha();document.querySelector(`#ficha [data-e="${d.e}"][data-v="${d.v}"]`).focus({preventScroll:true})}
+  if("listo"in d){agrega({...elegida});$("ficha").close()}
+  if(d.suma)agrega({f:d.suma,t:0,m:0,h:0});
+  if(d.q){agrega(carro[d.l],+d.q);(document.querySelector(`#lineas [data-l="${d.l}"][data-q="${d.q}"]`)||$("panel").querySelector("button")).focus({preventScroll:true})}
+  if("abrir"in d)$("panel").showModal();
+  if("filtros"in d)$("filtros").showModal();
+  if("cerrar"in d)b.closest("dialog").close();
 });
-$("form").addEventListener("submit",e=>{e.preventDefault();const l=P.filter(p=>carro[p.id]);if(!l.length)return;$("mensaje").textContent=`Hola, soy ${$("nombre").value.trim()}. Quiero pedir:\n\n${l.map(p=>`${carro[p.id]} x ${p.n}`).join("\n")}\n\nTotal: ${$("total").textContent}\n${$("entrega").value}`;$("panel").close();$("chat").showModal()});
-catalogo();pedido();
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.f)pone(t.dataset.f,t.value===""?null:t.value);if(t.id==="masc")pone("masc",t.checked?1:null);if(t.id==="orden")cambia(()=>orden=t.value);if("tierra"in t.dataset){elegida.h=+t.checked;ficha();document.querySelector("#ficha [data-tierra]").focus({preventScroll:true})}});
+$("busca").addEventListener("input",e=>{busca=e.target.value;pinta()});
+$("form").addEventListener("submit",e=>{e.preventDefault();if(!carro.length)return;$("mensaje").textContent=`Hola, soy ${$("nombre").value.trim()}. Quiero pedir:\n\n${carro.map(c=>`${c.q} x ${de(c.f).n}${detalle(c)?` (${detalle(c)})`:""}`).join("\n")}\n\nTotal: ${$("total").textContent}\n${$("entrega").value}`;$("panel").close();$("chat").showModal()});
+
+const [mes,suyas,consejo]=MES[new Date().getMonth()];
+$("t-mes").innerHTML=`Qué plantar <span>en ${mes}</span>`;$("consejo").textContent=consejo;
+$("del-mes").innerHTML=suyas.map(f=>{const p=de(f);return`<li><button class="abre" type="button" data-ficha="${f}"><div class="foto"><img src="img/${f}.webp" width="720" height="900" alt="" loading="lazy"></div><b>${p.n}</b><span>${p.s[1]?"Desde ":""}${clp(p.s[0])}</span></button></li>`}).join("");
+$("accesorios").innerHTML=P.filter(p=>p.acc).map(tarjeta).join("");
+document.querySelector(".cabeza").insertAdjacentHTML("beforeend",'<label>Ordenar por <select id="orden"><option value="vivero">recomendadas</option><option value="menor">menor precio</option><option value="mayor">mayor precio</option></select></label>');
+pinta();pedido();
 </script>
 </body>
 </html>
